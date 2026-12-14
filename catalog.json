@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "repository": "monkey-thief-plugin-catalog",
+  "generatedAt": "2026-12-14T06:37:16.736Z",
+  "plugins": [
+    {
+      "id": "coordinate-overlay",
+      "name": "坐标框预览",
+      "description": "载入题目接口 JSON，在原图上查看题框与作答框。",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "minAppVersion": "2.2.4",
+      "permissions": [],
+      "releaseTag": "plugins/coordinate-overlay/v0.1.0",
+      "download": "https://github.com/hxysj/monkey-thief-plugin-catalog/releases/download/plugins/coordinate-overlay/v0.1.0/monkey-thief-plugin-coordinate-overlay-0.1.0.zip"
+    },
+    {
+      "id": "image-link-extractor",
+      "name": "图片链接提取",
+      "description": "从文本、Markdown、HTML 或 JSON 中提取图片并批量导出。",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "minAppVersion": "2.2.4",
+      "permissions": [
+        "system.openExternal",
+        "system.saveFile",
+        "images.export"
+      ],
+      "releaseTag": "plugins/image-link-extractor/v0.1.0",
+      "download": "https://github.com/hxysj/monkey-thief-plugin-catalog/releases/download/plugins/image-link-extractor/v0.1.0/monkey-thief-plugin-image-link-extractor-0.1.0.zip"
+    },
+    {
+      "id": "string-diff",
+      "name": "差异对比",
+      "description": "对比两个字符串或 JSON 内容，定位路径、行和字符差异。",
+      "version": "0.1.0",
+      "apiVersion": 1,
+      "minAppVersion": "2.2.4",
+      "permissions": [],
+      "releaseTag": "plugins/string-diff/v0.1.0",
+      "download": "https://github.com/hxysj/monkey-thief-plugin-catalog/releases/download/plugins/string-diff/v0.1.0/monkey-thief-plugin-string-diff-0.1.0.zip"
+    }
+  ]
+}

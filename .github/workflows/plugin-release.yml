@@ -1,0 +1,72 @@
+name: 发布 Monkey Thief 插件
+
+on:
+  push:
+    tags:
+      - "plugins/*/v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "要发布的插件标签，例如 plugins/string-diff/v0.1.0"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      NODE_VERSION: 22.13.0
+
+    steps:
+      - name: 拉取插件仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 解析发布标签
+        id: release
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+        run: node scripts/release-context.mjs "$RELEASE_TAG"
+
+      - name: 校验插件
+        env:
+          PLUGIN_ID: ${{ steps.release.outputs.plugin_id }}
+          PLUGIN_VERSION: ${{ steps.release.outputs.version }}
+        run: npm run validate -- --plugin "$PLUGIN_ID" --version "$PLUGIN_VERSION"
+
+      - name: 打包插件
+        env:
+          PLUGIN_ID: ${{ steps.release.outputs.plugin_id }}
+          PLUGIN_VERSION: ${{ steps.release.outputs.version }}
+        run: npm run package -- --plugin "$PLUGIN_ID" --version "$PLUGIN_VERSION" --out dist
+
+      - name: 生成插件目录
+        run: npm run catalog -- --out dist/catalog.json
+
+      - name: 创建 GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.release.outputs.release_tag }}
+          PLUGIN_ID: ${{ steps.release.outputs.plugin_id }}
+          PLUGIN_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          gh release create "$RELEASE_TAG" \
+            "dist/monkey-thief-plugin-${PLUGIN_ID}-${PLUGIN_VERSION}.zip" \
+            "dist/monkey-thief-plugin-${PLUGIN_ID}-${PLUGIN_VERSION}.zip.sha256" \
+            "dist/catalog.json" \
+            --title "${PLUGIN_ID} v${PLUGIN_VERSION}" \
+            --generate-notes

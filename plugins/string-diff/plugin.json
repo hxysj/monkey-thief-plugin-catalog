@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "string-diff",
+  "name": "差异对比",
+  "description": "对比两个字符串或 JSON 内容，定位路径、行和字符差异。",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "minAppVersion": "2.2.4",
+  "runtime": "vue-source",
+  "entry": {
+    "component": "src/index.vue"
+  },
+  "permissions": []
+}

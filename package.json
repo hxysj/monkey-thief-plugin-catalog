@@ -1,0 +1,19 @@
+{
+  "name": "monkey-thief-plugin-catalog",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Monkey Thief 可选插件源代码、清单与发布工具。",
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-plugin.mjs",
+    "package": "node scripts/package-plugin.mjs",
+    "catalog": "node scripts/generate-catalog.mjs"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "lucide-vue-next": "^0.468.0",
+    "vite": "^6.3.5",
+    "vue": "^3.5.13",
+    "less": "^4.4.1"
+  }
+}
