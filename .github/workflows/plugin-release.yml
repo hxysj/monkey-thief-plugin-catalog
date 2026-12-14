@@ -7,46 +7,52 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "要发布的插件标签，例如 plugins/string-diff/v0.1.0"
+        description: "插件标签，例如 plugins/string-diff/v0.1.0。标签不存在时从所选分支创建。"
         required: true
         type: string
 
 permissions:
   contents: write
 
+concurrency:
+  group: plugin-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
 jobs:
   release:
+    if: github.event_name != 'push' || !github.event.deleted
     runs-on: ubuntu-latest
     env:
-      NODE_VERSION: 22.13.0
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
 
     steps:
       - name: 拉取插件仓库
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: 检出已有标签
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          ref="refs/tags/$RELEASE_TAG"
+          if git show-ref --verify --quiet "$ref"; then
+            git checkout --detach "$ref"
+          fi
 
       - name: 安装 Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: "22"
           cache: npm
-
-      - name: 安装依赖
-        run: npm ci
 
       - name: 解析发布标签
         id: release
-        env:
-          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
         run: node scripts/release-context.mjs "$RELEASE_TAG"
 
-      - name: 校验插件
-        env:
-          PLUGIN_ID: ${{ steps.release.outputs.plugin_id }}
-          PLUGIN_VERSION: ${{ steps.release.outputs.version }}
-        run: npm run validate -- --plugin "$PLUGIN_ID" --version "$PLUGIN_VERSION"
+      - name: 安装依赖
+        run: npm ci
 
       - name: 打包插件
         env:
@@ -55,18 +61,27 @@ jobs:
         run: npm run package -- --plugin "$PLUGIN_ID" --version "$PLUGIN_VERSION" --out dist
 
       - name: 生成插件目录
-        run: npm run catalog -- --out dist/catalog.json
+        env:
+          PLUGIN_ID: ${{ steps.release.outputs.plugin_id }}
+        run: npm run catalog -- --plugin "$PLUGIN_ID" --out dist/catalog.json
 
       - name: 创建 GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ steps.release.outputs.release_tag }}
           PLUGIN_ID: ${{ steps.release.outputs.plugin_id }}
           PLUGIN_VERSION: ${{ steps.release.outputs.version }}
         run: |
+          release_flags=(--verify-tag)
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] && ! git show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
+            release_flags=(--target "$(git rev-parse HEAD)")
+          fi
+          if [[ "$PLUGIN_VERSION" == *-* ]]; then
+            release_flags+=(--prerelease)
+          fi
           gh release create "$RELEASE_TAG" \
             "dist/monkey-thief-plugin-${PLUGIN_ID}-${PLUGIN_VERSION}.zip" \
             "dist/monkey-thief-plugin-${PLUGIN_ID}-${PLUGIN_VERSION}.zip.sha256" \
             "dist/catalog.json" \
+            "${release_flags[@]}" \
             --title "${PLUGIN_ID} v${PLUGIN_VERSION}" \
             --generate-notes

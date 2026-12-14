@@ -27,7 +27,15 @@ scripts/
 
 ## 发布插件
 
-修改插件代码和 `plugins/<plugin-id>/plugin.json` 中的版本号后，提交并推送版本标签。
+修改插件代码和 `plugins/<plugin-id>/plugin.json` 中的版本号，并将提交推送到 GitHub。
+
+### 在 GitHub 网页发布
+
+1. 打开仓库的 **Actions → 发布 Monkey Thief 插件 → Run workflow**。
+2. 选择包含要发布的代码的分支，例如 `main`。
+3. 输入 `plugins/string-diff/v0.1.0`，点击 **Run workflow**。标签不存在时，工作流会在打包成功后为所选提交创建标签及 Release。标签已存在时，工作流会构建该标签对应的提交。
+
+### 从命令行发布
 
 ```powershell
 git add plugins/string-diff
@@ -57,7 +65,7 @@ GitHub Actions 会执行以下步骤：
 3. 将当前插件目录打包为 ZIP。
 4. 生成 SHA-256 校验文件。
 5. 创建对应标签的 GitHub Release。
-6. 将 ZIP、SHA-256 文件和当前插件目录生成的 `catalog.json` 上传到 Release。
+6. 将 ZIP、SHA-256 文件和本次插件的 `catalog.json` 上传到 Release。仓库根目录的 `catalog.json` 用于列出源码中的插件版本。
 
 Release 资产名称如下：
 
@@ -70,9 +78,10 @@ catalog.json
 ## 本地校验和打包
 
 ```powershell
+npm ci
 node scripts/validate-plugin.mjs --plugin string-diff --version 0.1.0
 node scripts/package-plugin.mjs --plugin string-diff --version 0.1.0 --out dist
-node scripts/generate-catalog.mjs --out dist/catalog.json
+node scripts/generate-catalog.mjs --plugin string-diff --out dist/catalog.json
 ```
 
 ## 插件清单
@@ -87,4 +96,4 @@ node scripts/generate-catalog.mjs --out dist/catalog.json
 - UI 源码入口
 - 所需权限
 
-当前仓库中的源码是从 Monkey Thief 工具模块迁移的第一批插件源代码。主程序还需要实现插件安装器、插件注册中心和插件宿主，下载的 Release 资产才能被应用加载。
+首批插件源码复制自 Monkey Thief 工具模块。主程序接入插件安装器和插件宿主后，用户才能在应用内安装和使用这些发布包。图片链接提取的 PDF 和 ZIP 导出依赖宿主提供的接口。

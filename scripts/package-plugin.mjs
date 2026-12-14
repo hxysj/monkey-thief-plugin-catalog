@@ -1,9 +1,18 @@
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync
+} from "node:fs"
 import { createHash } from "node:crypto"
 import { resolve } from "node:path"
 import { spawnSync } from "node:child_process"
 
-const root = resolve(import.meta.dirname, "..")
+const root = realpathSync(resolve(import.meta.dirname, ".."))
 
 function option(name) {
   const index = process.argv.indexOf(name)
@@ -16,8 +25,9 @@ function fail(message) {
 
 const pluginId = option("--plugin")
 const expectedVersion = option("--version")
-if (!pluginId || !expectedVersion) {
-  fail("需要 --plugin 和 --version")
+if (!/^[a-z0-9][a-z0-9-]*$/.test(pluginId ?? "") ||
+    !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(expectedVersion ?? "")) {
+  fail("需要有效的 --plugin 和 --version")
 }
 
 const pluginRoot = resolve(root, "plugins", pluginId)
@@ -56,71 +66,58 @@ if (build.status !== 0) {
 }
 
 const distRoot = resolve(pluginRoot, "dist")
-if (!existsSync(distRoot)) {
-  fail(`构建目录不存在：${distRoot}`)
+if (!existsSync(resolve(distRoot, "index.html"))) {
+  fail(`找不到构建入口：${resolve(distRoot, "index.html")}`)
 }
 
-const stagedRoot = resolve(root, ".tmp", `${pluginId}-${expectedVersion}`)
-rmSync(stagedRoot, { recursive: true, force: true })
-mkdirSync(resolve(stagedRoot, "ui"), { recursive: true })
-
-const copyDirectory = spawnSync(
-  process.platform === "win32" ? "robocopy" : "cp",
-  process.platform === "win32"
-    ? [distRoot, resolve(stagedRoot, "ui"), "/E", "/NFL", "/NDL", "/NJH", "/NJS", "/NP"]
-    : ["-R", `${distRoot}/.`, resolve(stagedRoot, "ui")],
-  { stdio: "inherit" }
-)
-if (copyDirectory.error) {
-  fail(`复制构建产物失败：${copyDirectory.error.message}`)
+const stagingParent = resolve(root, ".tmp")
+mkdirSync(stagingParent, { recursive: true })
+if (realpathSync(stagingParent) !== stagingParent) {
+  fail("临时目录必须位于仓库内")
 }
-if (process.platform === "win32" && copyDirectory.status > 7) {
-  fail("复制构建产物失败")
-}
-if (process.platform !== "win32" && copyDirectory.status !== 0) {
-  fail("复制构建产物失败")
-}
-
-const distributionManifest = {
-  ...manifest,
-  runtime: "webview",
-  entry: {
-    ui: "ui/index.html"
-  }
-}
-writeFileSync(
-  resolve(stagedRoot, "plugin.json"),
-  `${JSON.stringify(distributionManifest, null, 2)}\n`,
-  "utf8"
-)
-
 const outDir = resolve(root, option("--out") || "dist")
 mkdirSync(outDir, { recursive: true })
 const archiveName = `monkey-thief-plugin-${pluginId}-${expectedVersion}.zip`
 const archivePath = resolve(outDir, archiveName)
-rmSync(archivePath, { force: true })
 
-let archive
-if (process.platform === "win32") {
-  archive = spawnSync(
-    "tar.exe",
-    ["-a", "-c", "-f", archivePath, "-C", stagedRoot, "."],
-    { stdio: "inherit" }
+const stagedRoot = mkdtempSync(resolve(stagingParent, `${pluginId}-${expectedVersion}-`))
+try {
+  cpSync(distRoot, resolve(stagedRoot, "ui"), { recursive: true })
+  const distributionManifest = {
+    ...manifest,
+    runtime: "webview",
+    entry: { ui: "ui/index.html" }
+  }
+  writeFileSync(
+    resolve(stagedRoot, "plugin.json"),
+    `${JSON.stringify(distributionManifest, null, 2)}\n`,
+    "utf8"
   )
-} else {
-  archive = spawnSync("zip", ["-q", "-r", archivePath, "."], {
-    cwd: stagedRoot,
-    stdio: "inherit"
-  })
-}
-if (archive.error) {
-  fail(`创建 ZIP 失败：${archive.error.message}`)
-}
-if (archive.status !== 0) {
-  fail("创建 ZIP 失败")
-}
 
-const sha256 = createHash("sha256").update(readFileSync(archivePath)).digest("hex")
-writeFileSync(`${archivePath}.sha256`, `${sha256}  ${archiveName}\n`, "utf8")
-console.log(`已生成 ${archivePath}`)
-console.log(`SHA-256 ${sha256}`)
+  rmSync(archivePath, { force: true })
+  rmSync(`${archivePath}.sha256`, { force: true })
+  const archive = process.platform === "win32"
+    ? spawnSync("tar.exe", ["-a", "-c", "-f", archivePath, "plugin.json", "ui"], {
+        cwd: stagedRoot,
+        stdio: "inherit"
+      })
+    : spawnSync("zip", ["-q", "-r", archivePath, "plugin.json", "ui"], {
+        cwd: stagedRoot,
+        stdio: "inherit"
+      })
+  if (archive.error) {
+    fail(`创建 ZIP 失败：${archive.error.message}`)
+  }
+  if (archive.status !== 0) {
+    fail("创建 ZIP 失败")
+  }
+
+  const sha256 = createHash("sha256").update(readFileSync(archivePath)).digest("hex")
+  writeFileSync(`${archivePath}.sha256`, `${sha256}  ${archiveName}\n`, "utf8")
+  console.log(`已生成 ${archivePath}`)
+  console.log(`SHA-256 ${sha256}`)
+} finally {
+  if (realpathSync(stagedRoot) === stagedRoot) {
+    rmSync(stagedRoot, { recursive: true, force: true })
+  }
+}

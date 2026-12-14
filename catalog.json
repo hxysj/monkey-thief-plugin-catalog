@@ -1,7 +1,6 @@
 {
   "schemaVersion": 1,
   "repository": "monkey-thief-plugin-catalog",
-  "generatedAt": "2026-12-14T06:37:16.736Z",
   "plugins": [
     {
       "id": "coordinate-overlay",
@@ -11,8 +10,7 @@
       "apiVersion": 1,
       "minAppVersion": "2.2.4",
       "permissions": [],
-      "releaseTag": "plugins/coordinate-overlay/v0.1.0",
-      "download": "https://github.com/hxysj/monkey-thief-plugin-catalog/releases/download/plugins/coordinate-overlay/v0.1.0/monkey-thief-plugin-coordinate-overlay-0.1.0.zip"
+      "releaseTag": "plugins/coordinate-overlay/v0.1.0"
     },
     {
       "id": "image-link-extractor",
@@ -26,8 +24,7 @@
         "system.saveFile",
         "images.export"
       ],
-      "releaseTag": "plugins/image-link-extractor/v0.1.0",
-      "download": "https://github.com/hxysj/monkey-thief-plugin-catalog/releases/download/plugins/image-link-extractor/v0.1.0/monkey-thief-plugin-image-link-extractor-0.1.0.zip"
+      "releaseTag": "plugins/image-link-extractor/v0.1.0"
     },
     {
       "id": "string-diff",
@@ -37,8 +34,7 @@
       "apiVersion": 1,
       "minAppVersion": "2.2.4",
       "permissions": [],
-      "releaseTag": "plugins/string-diff/v0.1.0",
-      "download": "https://github.com/hxysj/monkey-thief-plugin-catalog/releases/download/plugins/string-diff/v0.1.0/monkey-thief-plugin-string-diff-0.1.0.zip"
+      "releaseTag": "plugins/string-diff/v0.1.0"
     }
   ]
 }
