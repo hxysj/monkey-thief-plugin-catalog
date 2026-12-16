@@ -83,6 +83,12 @@ const archivePath = resolve(outDir, archiveName)
 const stagedRoot = mkdtempSync(resolve(stagingParent, `${pluginId}-${expectedVersion}-`))
 try {
   cpSync(distRoot, resolve(stagedRoot, "ui"), { recursive: true })
+  if (manifest.icon) {
+    const iconSrc = resolve(pluginRoot, manifest.icon)
+    if (existsSync(iconSrc)) {
+      cpSync(iconSrc, resolve(stagedRoot, "ui", manifest.icon))
+    }
+  }
   const distributionManifest = {
     ...manifest,
     runtime: "webview",

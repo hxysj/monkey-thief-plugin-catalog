@@ -1,5 +1,24 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
-import { dirname, resolve } from "node:path"
+import { dirname, extname, resolve } from "node:path"
+
+function readIconDataUrl(pluginDir, iconRelPath) {
+  if (!iconRelPath) return ""
+  const iconPath = resolve(pluginDir, iconRelPath)
+  if (!existsSync(iconPath)) return ""
+  const ext = extname(iconPath).toLowerCase()
+  const mimeMap = {
+    ".svg": "image/svg+xml",
+    ".png": "image/png",
+    ".webp": "image/webp",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg"
+  }
+  const mime = mimeMap[ext]
+  if (!mime) return ""
+  const bytes = readFileSync(iconPath)
+  if (bytes.length > 64 * 1024) return ""
+  return `data:${mime};base64,${bytes.toString("base64")}`
+}
 
 const root = resolve(import.meta.dirname, "..")
 const outIndex = process.argv.indexOf("--out")
@@ -22,11 +41,15 @@ const plugins = readdirSync(pluginsRoot, { withFileTypes: true })
     if (!existsSync(manifestPath)) return null
     const manifest = JSON.parse(readFileSync(manifestPath, "utf8"))
     const tag = `plugins/${id}/v${manifest.version}`
+    const iconDataUrl = readIconDataUrl(resolve(pluginsRoot, id), manifest.icon)
     const item = {
       id,
       name: manifest.name,
       description: manifest.description,
       version: manifest.version,
+      icon: manifest.icon || "",
+      iconDataUrl,
+      theme: manifest.theme || "",
       apiVersion: manifest.apiVersion,
       minAppVersion: manifest.minAppVersion,
       permissions: manifest.permissions || [],

@@ -3,10 +3,29 @@
   "repository": "monkey-thief-plugin-catalog",
   "plugins": [
     {
+      "id": "codex-pets",
+      "name": "Codex 宠物",
+      "description": "管理 Codex 宠物的名称、启用状态和本地文件。",
+      "version": "0.1.0",
+      "icon": "logo.svg",
+      "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNwLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzOGJkZjgiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAyODRjNyIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI2NwLWJnKSIgLz4KICA8Y2lyY2xlIGN4PSIxNS41IiBjeT0iMjEiIHI9IjMiIGZpbGw9IiNmZmZmZmYiIC8+CiAgPGNpcmNsZSBjeD0iMjEiIGN5PSIxNS41IiByPSIzIiBmaWxsPSIjZmZmZmZmIiAvPgogIDxjaXJjbGUgY3g9IjI3IiBjeT0iMTUuNSIgcj0iMyIgZmlsbD0iI2ZmZmZmZiIgLz4KICA8Y2lyY2xlIGN4PSIzMi41IiBjeT0iMjEiIHI9IjMiIGZpbGw9IiNmZmZmZmYiIC8+CiAgPHBhdGggZD0iTTI0IDIyLjVDMTkuNiAyMi41IDE2LjUgMjUuOCAxNi41IDI5LjRDMTYuNSAzMi4xIDE4LjYgMzMuOCAyMS4zIDMzLjhDMjIuNCAzMy44IDIzLjIgMzMuNCAyNCAzMy40QzI0LjggMzMuNCAyNS42IDMzLjggMjYuNyAzMy44QzI5LjQgMzMuOCAzMS41IDMyLjEgMzEuNSAyOS40QzMxLjUgMjUuOCAyOC40IDIyLjUgMjQgMjIuNVoiIGZpbGw9IiNmZGUwNDciIC8+Cjwvc3ZnPgo=",
+      "theme": "sky",
+      "apiVersion": 1,
+      "minAppVersion": "2.2.6",
+      "permissions": [
+        "system.openPath",
+        "codex.pets"
+      ],
+      "releaseTag": "plugins/codex-pets/v0.1.0"
+    },
+    {
       "id": "coordinate-overlay",
       "name": "坐标框预览",
       "description": "载入题目接口 JSON，在原图上查看题框与作答框。",
       "version": "0.1.0",
+      "icon": "logo.svg",
+      "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNvLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzOGJkZjgiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzI1NjNlYiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI2NvLWJnKSIgLz4KICA8cGF0aCBkPSJNMTMgMThWMTQuNUMxMyAxMy42NyAxMy42NyAxMyAxNC41IDEzSDE4TTMwIDEzSDMzLjVDMzQuMzMgMTMgMzUgMTMuNjcgMzUgMTQuNVYxOE0zNSAzMFYzMy41QzM1IDM0LjMzIDM0LjMzIDM1IDMzLjUgMzVIMzBNMTggMzVIMTQuNUMxMy42NyAzNSAxMyAzNC4zMyAxMyAzMy41VjMwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIC8+CiAgPHJlY3QgeD0iMTciIHk9IjE3IiB3aWR0aD0iMTEiIGhlaWdodD0iOSIgcng9IjIiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4yOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHJlY3QgeD0iMjIiIHk9IjIzIiB3aWR0aD0iOSIgaGVpZ2h0PSI4IiByeD0iMiIgZmlsbD0iI2ZkZTA0NyIgZmlsbC1vcGFjaXR5PSIwLjkyIiAvPgo8L3N2Zz4K",
+      "theme": "blue",
       "apiVersion": 1,
       "minAppVersion": "2.2.4",
       "permissions": [],
@@ -17,6 +36,9 @@
       "name": "图片链接提取",
       "description": "从文本、Markdown、HTML 或 JSON 中提取图片并批量导出。",
       "version": "0.1.0",
+      "icon": "logo.svg",
+      "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImlsZS1iZyIgeDE9IjYiIHkxPSI2IiB4Mj0iNDIiIHkyPSI0MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmI5MjNjIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlYTU4MGMiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIxMSIgZmlsbD0idXJsKCNpbGUtYmcpIiAvPgogIDxyZWN0IHg9IjExIiB5PSIxMyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjE4IiByeD0iMy41IiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgLz4KICA8Y2lyY2xlIGN4PSIxNy41IiBjeT0iMTkuNSIgcj0iMi4yIiBmaWxsPSIjZmVmMDhhIiAvPgogIDxwYXRoIGQ9Ik0xMi41IDI5TDE4LjUgMjMuNUwyMyAyNy41TDI2LjUgMjQuNUwzMS41IDI5LjUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjMxIiByPSI2LjUiIGZpbGw9IiNmZmZmZmYiIC8+CiAgPHBhdGggZD0iTTMwLjUgMzFIMzUuNU0zMy4zIDI4LjhMMzUuNSAzMUwzMy4zIDMzLjIiIHN0cm9rZT0iI2VhNTgwYyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+Cjwvc3ZnPgo=",
+      "theme": "orange",
       "apiVersion": 1,
       "minAppVersion": "2.2.4",
       "permissions": [
@@ -27,10 +49,32 @@
       "releaseTag": "plugins/image-link-extractor/v0.1.0"
     },
     {
+      "id": "json-agent",
+      "name": "JSON 智能解析",
+      "description": "格式化 JSON，并通过 Codex Agent 按指令修复异常内容。",
+      "version": "0.1.0",
+      "icon": "logo.svg",
+      "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImphLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM4MThjZjgiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzRmNDZlNSIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI2phLWJnKSIgLz4KICA8cGF0aCBkPSJNMTkgMTRDMTYuOCAxNCAxNS44IDE1LjEgMTUuOCAxNy4xVjIwLjNDMTUuOCAyMiAxNC45IDIzLjIgMTMgMjRDMTQuOSAyNC44IDE1LjggMjYgMTUuOCAyNy43VjMwLjlDMTUuOCAzMi45IDE2LjggMzQgMTkgMzQiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KICA8cGF0aCBkPSJNMjkgMTRDMzEuMiAxNCAzMi4yIDE1LjEgMzIuMiAxNy4xVjIwLjNDMzIuMiAyMiAzMy4xIDIzLjIgMzUgMjRDMzMuMSAyNC44IDMyLjIgMjYgMzIuMiAyNy43VjMwLjlDMzIuMiAzMi45IDMxLjIgMzQgMjkgMzQiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KICA8cGF0aCBkPSJNMjQgMTguMkwyNS40IDIxLjhMMjkgMjMuMkwyNS40IDI0LjZMMjQgMjguMkwyMi42IDI0LjZMMTkgMjMuMkwyMi42IDIxLjhMMjQgMTguMloiIGZpbGw9IiNmZGUwNDciIC8+Cjwvc3ZnPgo=",
+      "theme": "purple",
+      "apiVersion": 1,
+      "minAppVersion": "2.2.6",
+      "permissions": [
+        "ai.context",
+        "ai.request",
+        "storage.read",
+        "storage.write",
+        "assistant.editor"
+      ],
+      "releaseTag": "plugins/json-agent/v0.1.0"
+    },
+    {
       "id": "string-diff",
       "name": "差异对比",
       "description": "对比两个字符串或 JSON 内容，定位路径、行和字符差异。",
       "version": "0.1.0",
+      "icon": "logo.svg",
+      "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNkLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzNGQzOTkiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA1OTY2OSIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI3NkLWJnKSIgLz4KICA8cmVjdCB4PSIxMSIgeT0iMTIiIHdpZHRoPSIxMS41IiBoZWlnaHQ9IjI0IiByeD0iMi41IiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuMjIiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDxyZWN0IHg9IjI1LjUiIHk9IjEyIiB3aWR0aD0iMTEuNSIgaGVpZ2h0PSIyNCIgcng9IjIuNSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjIyIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8cGF0aCBkPSJNMTQuNSAxOUgxOU0xNC41IDI0SDE5TTE0LjUgMjlIMTcuNSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cGF0aCBkPSJNMjkgMTlIMzMuNU0zMS4yNSAxNi43NVYyMS4yNSIgc3Ryb2tlPSIjZmVmMDhhIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cGF0aCBkPSJNMjkgMjdIMzMuNSIgc3Ryb2tlPSIjZmVjYWNhIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPgo8L3N2Zz4K",
+      "theme": "green",
       "apiVersion": 1,
       "minAppVersion": "2.2.4",
       "permissions": [],

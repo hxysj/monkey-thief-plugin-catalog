@@ -71,6 +71,14 @@ if (componentEntry) {
   }
 }
 
+if (manifest.icon) {
+  const iconPath = resolve(pluginRoot, manifest.icon)
+  const relativeIcon = relative(pluginRoot, iconPath)
+  if (relativeIcon.startsWith("..") || isAbsolute(relativeIcon) || !existsSync(iconPath)) {
+    fail(`找不到图标文件 ${manifest.icon}`)
+  }
+}
+
 if (!Array.isArray(manifest.permissions)) {
   fail("permissions 必须是数组")
 }

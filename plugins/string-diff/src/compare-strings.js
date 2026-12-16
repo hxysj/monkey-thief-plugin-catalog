@@ -237,7 +237,7 @@ function buildJsonRows(leftValue, rightValue) {
   })
 }
 
-function buildTextRows(leftValue, rightValue) {
+export function buildTextRows(leftValue, rightValue) {
   const leftLines = leftValue.split(/\r?\n/)
   const rightLines = rightValue.split(/\r?\n/)
   const pairs = lcsPairs(leftLines, rightLines)

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "codex-pets",
+  "name": "Codex 宠物",
+  "description": "管理 Codex 宠物的名称、启用状态和本地文件。",
+  "version": "0.1.0",
+  "icon": "logo.svg",
+  "theme": "sky",
+  "apiVersion": 1,
+  "minAppVersion": "2.2.6",
+  "runtime": "vue-source",
+  "entry": {
+    "component": "src/index.vue"
+  },
+  "permissions": [
+    "system.openPath",
+    "codex.pets"
+  ]
+}

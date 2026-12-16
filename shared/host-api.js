@@ -101,9 +101,37 @@ export function callHost(method, payload) {
 
 export const systemApi = {
   openExternal: payload => callHost('system.openExternal', payload),
-  saveFile: payload => callHost('system.saveFile', payload)
+  saveFile: payload => callHost('system.saveFile', payload),
+  openPath: payload => callHost('system.openPath', payload)
 }
 
 export const toolboxApi = {
   exportImages: payload => callHost('images.export', payload)
+}
+
+export const storageApi = {
+  get: key => callHost('storage.get', { key }),
+  set: (key, value) => callHost('storage.set', { key, value }),
+  delete: key => callHost('storage.delete', { key })
+}
+
+export const aiApi = {
+  getContext: () => callHost('ai.getContext'),
+  onContextChange: listener => onHostEvent('host:ai-context', listener),
+  request: payload => callHost('ai.request', payload),
+  onStream: listener => onHostEvent('ai:stream', listener)
+}
+
+export const assistantEditorApi = {
+  onRequest: listener => onHostEvent('assistant:editor-request', listener),
+  claim: payload => callHost('assistant.editorClaim', payload),
+  result: payload => callHost('assistant.editorResult', payload),
+  pending: () => callHost('assistant.editorPending')
+}
+
+export const codexPetsApi = {
+  list: () => callHost('codexPets.list'),
+  rename: payload => callHost('codexPets.rename', payload),
+  toggle: payload => callHost('codexPets.toggle', payload),
+  delete: payload => callHost('codexPets.delete', payload)
 }

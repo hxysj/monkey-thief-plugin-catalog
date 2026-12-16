@@ -222,7 +222,7 @@
 import { computed, onBeforeUnmount, ref } from "vue"
 import { Copy, PanelRight, Trash2, X } from "lucide-vue-next"
 import { createMessage } from "@sdk/message"
-import { compareStrings, tryParseJson } from "./compare-strings"
+import { buildTextRows, compareStrings, tryParseJson } from "./compare-strings"
 
 const leftInput = ref(null)
 const rightInput = ref(null)
