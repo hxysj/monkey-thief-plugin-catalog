@@ -97,7 +97,7 @@ try {
   rmSync(archivePath, { force: true })
   rmSync(`${archivePath}.sha256`, { force: true })
   const archive = process.platform === "win32"
-    ? spawnSync("tar.exe", ["-a", "-c", "-f", archivePath, "plugin.json", "ui"], {
+    ? spawnSync(resolve(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe"), ["-a", "-c", "-f", archivePath, "plugin.json", "ui"], {
         cwd: stagedRoot,
         stdio: "inherit"
       })

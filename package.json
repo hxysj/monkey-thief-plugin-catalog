@@ -7,7 +7,8 @@
   "scripts": {
     "validate": "node scripts/validate-plugin.mjs",
     "package": "node scripts/package-plugin.mjs",
-    "catalog": "node scripts/generate-catalog.mjs"
+    "catalog": "node scripts/generate-catalog.mjs",
+    "dev": "node scripts/dev-plugin.mjs"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.4",

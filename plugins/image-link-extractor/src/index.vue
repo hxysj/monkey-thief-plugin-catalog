@@ -391,8 +391,8 @@ import {
   ZoomIn,
   ZoomOut
 } from "lucide-vue-next"
-import { systemApi, toolboxApi } from "../shared/host-api"
-import { createMessage } from "../shared/message"
+import { systemApi, toolboxApi } from "@sdk/host-api"
+import { createMessage } from "@sdk/message"
 import { extractImageLinks } from "./extract-image-links"
 
 // 常见图片扩展名正则匹配

@@ -1,4 +1,6 @@
-import { createApp } from "vue"
-import App from "./index.vue"
+import { createApp } from 'vue'
+import { initPluginHost } from '@sdk/host-api'
+import App from './index.vue'
 
-createApp(App).mount("#app")
+initPluginHost()
+createApp(App).mount('#app')
