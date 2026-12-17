@@ -1,7 +1,8 @@
 import { backendApi } from "@sdk/host-api"
 let repositories = []
 export function setRepositories(items) {
-  repositories = items
+  // 转成普通对象，避免 Vue 响应式 Proxy 经 postMessage 传递时触发克隆异常。
+  repositories = Array.isArray(items) ? JSON.parse(JSON.stringify(items)) : []
 }
 const request = (method, payload = {}) =>
   backendApi.call(method.replace("git-tool:", ""), { ...payload, repositories })

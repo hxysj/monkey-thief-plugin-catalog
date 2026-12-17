@@ -10,6 +10,10 @@
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNwLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzOGJkZjgiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAyODRjNyIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI2NwLWJnKSIgLz4KICA8Y2lyY2xlIGN4PSIxNS41IiBjeT0iMjEiIHI9IjMiIGZpbGw9IiNmZmZmZmYiIC8+CiAgPGNpcmNsZSBjeD0iMjEiIGN5PSIxNS41IiByPSIzIiBmaWxsPSIjZmZmZmZmIiAvPgogIDxjaXJjbGUgY3g9IjI3IiBjeT0iMTUuNSIgcj0iMyIgZmlsbD0iI2ZmZmZmZiIgLz4KICA8Y2lyY2xlIGN4PSIzMi41IiBjeT0iMjEiIHI9IjMiIGZpbGw9IiNmZmZmZmYiIC8+CiAgPHBhdGggZD0iTTI0IDIyLjVDMTkuNiAyMi41IDE2LjUgMjUuOCAxNi41IDI5LjRDMTYuNSAzMi4xIDE4LjYgMzMuOCAyMS4zIDMzLjhDMjIuNCAzMy44IDIzLjIgMzMuNCAyNCAzMy40QzI0LjggMzMuNCAyNS42IDMzLjggMjYuNyAzMy44QzI5LjQgMzMuOCAzMS41IDMyLjEgMzEuNSAyOS40QzMxLjUgMjUuOCAyOC40IDIyLjUgMjQgMjIuNVoiIGZpbGw9IiNmZGUwNDciIC8+Cjwvc3ZnPgo=",
       "theme": "sky",
+      "tags": [
+        "宠物",
+        "文件管理"
+      ],
       "apiVersion": 1,
       "minAppVersion": "2.2.6",
       "permissions": [
@@ -27,6 +31,10 @@
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNvLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzOGJkZjgiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzI1NjNlYiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI2NvLWJnKSIgLz4KICA8cGF0aCBkPSJNMTMgMThWMTQuNUMxMyAxMy42NyAxMy42NyAxMyAxNC41IDEzSDE4TTMwIDEzSDMzLjVDMzQuMzMgMTMgMzUgMTMuNjcgMzUgMTQuNVYxOE0zNSAzMFYzMy41QzM1IDM0LjMzIDM0LjMzIDM1IDMzLjUgMzVIMzBNMTggMzVIMTQuNUMxMy42NyAzNSAxMyAzNC4zMyAxMyAzMy41VjMwIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIC8+CiAgPHJlY3QgeD0iMTciIHk9IjE3IiB3aWR0aD0iMTEiIGhlaWdodD0iOSIgcng9IjIiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4yOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHJlY3QgeD0iMjIiIHk9IjIzIiB3aWR0aD0iOSIgaGVpZ2h0PSI4IiByeD0iMiIgZmlsbD0iI2ZkZTA0NyIgZmlsbC1vcGFjaXR5PSIwLjkyIiAvPgo8L3N2Zz4K",
       "theme": "blue",
+      "tags": [
+        "坐标",
+        "预览"
+      ],
       "apiVersion": 1,
       "minAppVersion": "2.2.4",
       "permissions": [],
@@ -40,6 +48,10 @@
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBtLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2MGE1ZmEiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFkNGVkOCIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI3BtLWJnKSIgLz4KICA8cmVjdCB4PSIxMSIgeT0iMTMiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxNyIgcng9IjMiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgLz4KICA8cGF0aCBkPSJNMTggMzVIMzBNMjQgMzBWMzUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cGF0aCBkPSJNMTUgMjJIMTguNUwyMSAxNy41TDI0LjUgMjUuNUwyNy41IDIwLjVMMjkuNSAyMkgzMyIgc3Ryb2tlPSIjZmRlMDQ3IiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgo8L3N2Zz4K",
       "theme": "rose",
+      "tags": [
+        "Git",
+        "版本管理"
+      ],
       "apiVersion": 1,
       "minAppVersion": "2.2.6",
       "permissions": [
@@ -59,6 +71,10 @@
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImlsZS1iZyIgeDE9IjYiIHkxPSI2IiB4Mj0iNDIiIHkyPSI0MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmI5MjNjIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlYTU4MGMiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIxMSIgZmlsbD0idXJsKCNpbGUtYmcpIiAvPgogIDxyZWN0IHg9IjExIiB5PSIxMyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjE4IiByeD0iMy41IiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgLz4KICA8Y2lyY2xlIGN4PSIxNy41IiBjeT0iMTkuNSIgcj0iMi4yIiBmaWxsPSIjZmVmMDhhIiAvPgogIDxwYXRoIGQ9Ik0xMi41IDI5TDE4LjUgMjMuNUwyMyAyNy41TDI2LjUgMjQuNUwzMS41IDI5LjUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjMxIiByPSI2LjUiIGZpbGw9IiNmZmZmZmYiIC8+CiAgPHBhdGggZD0iTTMwLjUgMzFIMzUuNU0zMy4zIDI4LjhMMzUuNSAzMUwzMy4zIDMzLjIiIHN0cm9rZT0iI2VhNTgwYyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+Cjwvc3ZnPgo=",
       "theme": "orange",
+      "tags": [
+        "图片",
+        "提取"
+      ],
       "apiVersion": 1,
       "minAppVersion": "2.2.4",
       "permissions": [
@@ -76,6 +92,10 @@
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImlzLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzOGJkZjgiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzI1NjNlYiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI2lzLWJnKSIgLz4KICA8cmVjdCB4PSIxMCIgeT0iMTMiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuMiIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjIyIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8cmVjdCB4PSIyNiIgeT0iMTMiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuMiIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjIyIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8cGF0aCBkPSJNMjAgMjlIMjhNMjUuNSAyNi41TDI4IDI5TDI1LjUgMzEuNU0yMi41IDI2LjVMMjAgMjlMMjIuNSAzMS41IiBzdHJva2U9IiNmZGUwNDciIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CiAgPHBhdGggZD0iTTEzIDM0SDM1IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1vcGFjaXR5PSIwLjciIC8+Cjwvc3ZnPgo=",
       "theme": "blue",
+      "tags": [
+        "键鼠",
+        "协作"
+      ],
       "apiVersion": 1,
       "minAppVersion": "2.2.6",
       "permissions": [
@@ -91,6 +111,10 @@
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImphLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM4MThjZjgiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzRmNDZlNSIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI2phLWJnKSIgLz4KICA8cGF0aCBkPSJNMTkgMTRDMTYuOCAxNCAxNS44IDE1LjEgMTUuOCAxNy4xVjIwLjNDMTUuOCAyMiAxNC45IDIzLjIgMTMgMjRDMTQuOSAyNC44IDE1LjggMjYgMTUuOCAyNy43VjMwLjlDMTUuOCAzMi45IDE2LjggMzQgMTkgMzQiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KICA8cGF0aCBkPSJNMjkgMTRDMzEuMiAxNCAzMi4yIDE1LjEgMzIuMiAxNy4xVjIwLjNDMzIuMiAyMiAzMy4xIDIzLjIgMzUgMjRDMzMuMSAyNC44IDMyLjIgMjYgMzIuMiAyNy43VjMwLjlDMzIuMiAzMi45IDMxLjIgMzQgMjkgMzQiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KICA8cGF0aCBkPSJNMjQgMTguMkwyNS40IDIxLjhMMjkgMjMuMkwyNS40IDI0LjZMMjQgMjguMkwyMi42IDI0LjZMMTkgMjMuMkwyMi42IDIxLjhMMjQgMTguMloiIGZpbGw9IiNmZGUwNDciIC8+Cjwvc3ZnPgo=",
       "theme": "purple",
+      "tags": [
+        "JSON",
+        "AI 修复"
+      ],
       "apiVersion": 1,
       "minAppVersion": "2.2.6",
       "permissions": [
@@ -110,6 +134,10 @@
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBtLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2MGE1ZmEiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFkNGVkOCIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI3BtLWJnKSIgLz4KICA8cmVjdCB4PSIxMSIgeT0iMTMiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxNyIgcng9IjMiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgLz4KICA8cGF0aCBkPSJNMTggMzVIMzBNMjQgMzBWMzUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cGF0aCBkPSJNMTUgMjJIMTguNUwyMSAxNy41TDI0LjUgMjUuNUwyNy41IDIwLjVMMjkuNSAyMkgzMyIgc3Ryb2tlPSIjZmRlMDQ3IiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgo8L3N2Zz4K",
       "theme": "violet",
+      "tags": [
+        "局域网",
+        "快传"
+      ],
       "apiVersion": 1,
       "minAppVersion": "2.2.6",
       "permissions": [
@@ -118,7 +146,8 @@
         "system.saveFile",
         "system.selectFiles",
         "files.drop",
-        "system.notifications"
+        "system.notifications",
+        "desktop.badge"
       ],
       "releaseTag": "plugins/lan-share/v0.1.0"
     },
@@ -130,6 +159,10 @@
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im5xLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMyZGQ0YmYiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA1OTY2OSIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI25xLWJnKSIgLz4KICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIxMiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iMC4zNSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjciIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNjUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8cGF0aCBkPSJNMTIgMjRIMTguNUwyMS41IDE2LjVMMjYgMzEuNUwyOS41IDIyTDMxLjUgMjRIMzYiIHN0cm9rZT0iI2ZkZTA0NyIgc3Ryb2tlLXdpZHRoPSIyLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KPC9zdmc+Cg==",
       "theme": "green",
+      "tags": [
+        "网络",
+        "监测"
+      ],
       "apiVersion": 1,
       "minAppVersion": "2.2.6",
       "permissions": [
@@ -146,6 +179,10 @@
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBtLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2MGE1ZmEiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFkNGVkOCIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI3BtLWJnKSIgLz4KICA8cmVjdCB4PSIxMSIgeT0iMTMiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxNyIgcng9IjMiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgLz4KICA8cGF0aCBkPSJNMTggMzVIMzBNMjQgMzBWMzUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cGF0aCBkPSJNMTUgMjJIMTguNUwyMSAxNy41TDI0LjUgMjUuNUwyNy41IDIwLjVMMjkuNSAyMkgzMyIgc3Ryb2tlPSIjZmRlMDQ3IiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgo8L3N2Zz4K",
       "theme": "blue",
+      "tags": [
+        "端口",
+        "进程"
+      ],
       "apiVersion": 1,
       "minAppVersion": "2.2.6",
       "permissions": [
@@ -161,6 +198,10 @@
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNkLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzNGQzOTkiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA1OTY2OSIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI3NkLWJnKSIgLz4KICA8cmVjdCB4PSIxMSIgeT0iMTIiIHdpZHRoPSIxMS41IiBoZWlnaHQ9IjI0IiByeD0iMi41IiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuMjIiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDxyZWN0IHg9IjI1LjUiIHk9IjEyIiB3aWR0aD0iMTEuNSIgaGVpZ2h0PSIyNCIgcng9IjIuNSIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjIyIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8cGF0aCBkPSJNMTQuNSAxOUgxOU0xNC41IDI0SDE5TTE0LjUgMjlIMTcuNSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cGF0aCBkPSJNMjkgMTlIMzMuNU0zMS4yNSAxNi43NVYyMS4yNSIgc3Ryb2tlPSIjZmVmMDhhIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cGF0aCBkPSJNMjkgMjdIMzMuNSIgc3Ryb2tlPSIjZmVjYWNhIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiAvPgo8L3N2Zz4K",
       "theme": "green",
+      "tags": [
+        "文本",
+        "对比"
+      ],
       "apiVersion": 1,
       "minAppVersion": "2.2.4",
       "permissions": [],
@@ -174,6 +215,10 @@
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRtLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzYjgyZjYiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFlNDBhZiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI3RtLWJnKSIgLz4KICA8cGF0aCBkPSJNMTYgMzNWMTZNMTYgMTZMMTEuNSAyMC41TTE2IDE2TDIwLjUgMjAuNSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgogIDxwYXRoIGQ9Ik0zMiAxNVYzMk0zMiAzMkwyNy41IDI3LjVNMzIgMzJMMzYuNSAyNy41IiBzdHJva2U9IiNmZGUwNDciIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CiAgPGNpcmNsZSBjeD0iMjQiIGN5PSIyNCIgcj0iMi4yIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuNyIgLz4KPC9zdmc+Cg==",
       "theme": "blue",
+      "tags": [
+        "流量",
+        "分流"
+      ],
       "apiVersion": 1,
       "minAppVersion": "2.2.6",
       "permissions": [

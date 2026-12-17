@@ -50,6 +50,7 @@ const plugins = readdirSync(pluginsRoot, { withFileTypes: true })
       icon: manifest.icon || "",
       iconDataUrl,
       theme: manifest.theme || "",
+      tags: Array.isArray(manifest.tags) ? manifest.tags : [],
       apiVersion: manifest.apiVersion,
       minAppVersion: manifest.minAppVersion,
       permissions: manifest.permissions || [],
