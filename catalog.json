@@ -103,6 +103,26 @@
       "releaseTag": "plugins/json-agent/v0.1.0"
     },
     {
+      "id": "lan-share",
+      "name": "设备快传",
+      "description": "局域网设备配对、聊天、文件传输及网页访客入口。",
+      "version": "0.1.0",
+      "icon": "logo.svg",
+      "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBtLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2MGE1ZmEiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFkNGVkOCIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI3BtLWJnKSIgLz4KICA8cmVjdCB4PSIxMSIgeT0iMTMiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxNyIgcng9IjMiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgLz4KICA8cGF0aCBkPSJNMTggMzVIMzBNMjQgMzBWMzUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cGF0aCBkPSJNMTUgMjJIMTguNUwyMSAxNy41TDI0LjUgMjUuNUwyNy41IDIwLjVMMjkuNSAyMkgzMyIgc3Ryb2tlPSIjZmRlMDQ3IiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgo8L3N2Zz4K",
+      "theme": "violet",
+      "apiVersion": 1,
+      "minAppVersion": "2.2.6",
+      "permissions": [
+        "backend.process",
+        "system.openPath",
+        "system.saveFile",
+        "system.selectFiles",
+        "files.drop",
+        "system.notifications"
+      ],
+      "releaseTag": "plugins/lan-share/v0.1.0"
+    },
+    {
       "id": "network-quality",
       "name": "网络质量监测",
       "description": "检测公网出口、地理位置、系统连通性、服务可用性与目标连接质量。",

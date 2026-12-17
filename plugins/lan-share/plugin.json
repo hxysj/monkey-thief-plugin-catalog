@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "lan-share",
+  "name": "设备快传",
+  "description": "局域网设备配对、聊天、文件传输及网页访客入口。",
+  "version": "0.1.0",
+  "icon": "logo.svg",
+  "theme": "violet",
+  "apiVersion": 1,
+  "minAppVersion": "2.2.6",
+  "runtime": "vue-source",
+  "entry": {
+    "component": "src/index.vue"
+  },
+  "backend": {
+    "command": "bin/lan-share-service",
+    "mode": "background"
+  },
+  "permissions": [
+    "backend.process",
+    "system.openPath",
+    "system.saveFile",
+    "system.selectFiles",
+    "files.drop",
+    "system.notifications",
+    "desktop.badge"
+  ]
+}
