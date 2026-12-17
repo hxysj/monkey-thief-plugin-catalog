@@ -1,27 +1,27 @@
 <template>
   <div class="git-plugin">
-    <form @submit.prevent="add">
-      <input
-        v-model="path"
-        placeholder="添加本地仓库绝对路径"
-        required
-      /><button>添加仓库</button><span>{{ error }}</span>
-    </form>
-    <GitTool v-if="ready" :repos="repositories" @add-repo="focusPath" />
+    <p v-if="error" role="alert">{{error}}</p>
+    <GitTool v-if="ready" :repos="repositories" @add-repo="chooseRepository" />
   </div>
 </template>
 <script setup>
 import { ref, onMounted } from "vue"
 import GitTool from "./gitTool/index.vue"
 import { setRepositories, gitToolApi } from "./backend"
-import { storageApi } from "@sdk/host-api"
+import { storageApi, callHost } from "@sdk/host-api"
 const repositories = ref([])
 const ready = ref(false)
-const addedRepositories = ref([])
 const path = ref("")
 const error = ref("")
 const sync = () => setRepositories(repositories.value)
-const focusPath = () => document.querySelector("input").focus()
+async function chooseRepository() {
+ try {
+  const selected = await callHost("system.selectDirectory", {title:"添加 Git 仓库"})
+  if (!selected) return
+  path.value=selected
+  await add()
+ } catch(e) {error.value=e.message}
+}
 async function add() {
  try {
   const localPath = path.value.trim()
@@ -45,7 +45,6 @@ async function add() {
     await gitToolApi.getGitToolStatus({repoId:repo.id})
     await storageApi.set("repositories",next)
     repositories.value=next
-    addedRepositories.value=next
   }catch(e){sync();throw e}
   sync()
   path.value = ""
@@ -55,10 +54,7 @@ async function add() {
 onMounted(async () => {
   try {
     const saved = await storageApi.get("repositories")
-    addedRepositories.value = Array.isArray(saved) ? saved : []
-    repositories.value = [
-      ...addedRepositories.value
-    ].filter((r, i, all) => all.findIndex((x) => x.id === r.id) === i)
+    repositories.value = (Array.isArray(saved) ? saved : []).filter((r, i, all) => all.findIndex((x) => x.id === r.id) === i)
     sync()
   } catch (e) {
     error.value = e.message
@@ -82,12 +78,5 @@ body,
 .git-plugin {
   padding: 10px;
   gap: 8px;
-}
-form {
-  display: flex;
-  gap: 8px;
-}
-form input {
-  flex: 1;
 }
 </style>

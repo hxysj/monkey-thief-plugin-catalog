@@ -3,7 +3,7 @@
   "id": "port-monitor",
   "name": "端口监测",
   "description": "查看本机监听端口、所属程序和系统服务，并按需关闭进程。",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "icon": "logo.svg",
   "theme": "blue",
   "apiVersion": 1,

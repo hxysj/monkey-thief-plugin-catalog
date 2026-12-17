@@ -3,7 +3,7 @@
   "id": "image-link-extractor",
   "name": "图片链接提取",
   "description": "从文本、Markdown、HTML 或 JSON 中提取图片并批量导出。",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "icon": "logo.svg",
   "theme": "orange",
   "apiVersion": 1,

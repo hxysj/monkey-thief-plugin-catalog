@@ -6,7 +6,7 @@
       "id": "codex-pets",
       "name": "Codex 宠物",
       "description": "管理 Codex 宠物的名称、启用状态和本地文件。",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNwLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzOGJkZjgiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAyODRjNyIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI2NwLWJnKSIgLz4KICA8Y2lyY2xlIGN4PSIxNS41IiBjeT0iMjEiIHI9IjMiIGZpbGw9IiNmZmZmZmYiIC8+CiAgPGNpcmNsZSBjeD0iMjEiIGN5PSIxNS41IiByPSIzIiBmaWxsPSIjZmZmZmZmIiAvPgogIDxjaXJjbGUgY3g9IjI3IiBjeT0iMTUuNSIgcj0iMyIgZmlsbD0iI2ZmZmZmZiIgLz4KICA8Y2lyY2xlIGN4PSIzMi41IiBjeT0iMjEiIHI9IjMiIGZpbGw9IiNmZmZmZmYiIC8+CiAgPHBhdGggZD0iTTI0IDIyLjVDMTkuNiAyMi41IDE2LjUgMjUuOCAxNi41IDI5LjRDMTYuNSAzMi4xIDE4LjYgMzMuOCAyMS4zIDMzLjhDMjIuNCAzMy44IDIzLjIgMzMuNCAyNCAzMy40QzI0LjggMzMuNCAyNS42IDMzLjggMjYuNyAzMy44QzI5LjQgMzMuOCAzMS41IDMyLjEgMzEuNSAyOS40QzMxLjUgMjUuOCAyOC40IDIyLjUgMjQgMjIuNVoiIGZpbGw9IiNmZGUwNDciIC8+Cjwvc3ZnPgo=",
       "theme": "sky",
@@ -17,7 +17,7 @@
         "backend.process",
         "cli.paths"
       ],
-      "releaseTag": "plugins/codex-pets/v0.1.0"
+      "releaseTag": "plugins/codex-pets/v0.1.1"
     },
     {
       "id": "coordinate-overlay",
@@ -36,7 +36,7 @@
       "id": "git",
       "name": "Git 管理",
       "description": "工作树、分支、提交、归档和贮藏管理。",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBtLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2MGE1ZmEiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFkNGVkOCIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI3BtLWJnKSIgLz4KICA8cmVjdCB4PSIxMSIgeT0iMTMiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxNyIgcng9IjMiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgLz4KICA8cGF0aCBkPSJNMTggMzVIMzBNMjQgMzBWMzUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cGF0aCBkPSJNMTUgMjJIMTguNUwyMSAxNy41TDI0LjUgMjUuNUwyNy41IDIwLjVMMjkuNSAyMkgzMyIgc3Ryb2tlPSIjZmRlMDQ3IiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgo8L3N2Zz4K",
       "theme": "rose",
@@ -46,15 +46,16 @@
         "backend.process",
         "storage.read",
         "storage.write",
-        "system.openPath"
+        "system.openPath",
+        "system.selectDirectory"
       ],
-      "releaseTag": "plugins/git/v0.1.0"
+      "releaseTag": "plugins/git/v0.1.1"
     },
     {
       "id": "image-link-extractor",
       "name": "图片链接提取",
       "description": "从文本、Markdown、HTML 或 JSON 中提取图片并批量导出。",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImlsZS1iZyIgeDE9IjYiIHkxPSI2IiB4Mj0iNDIiIHkyPSI0MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjZmI5MjNjIiAvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNlYTU4MGMiIC8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIxMSIgZmlsbD0idXJsKCNpbGUtYmcpIiAvPgogIDxyZWN0IHg9IjExIiB5PSIxMyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjE4IiByeD0iMy41IiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuMiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgLz4KICA8Y2lyY2xlIGN4PSIxNy41IiBjeT0iMTkuNSIgcj0iMi4yIiBmaWxsPSIjZmVmMDhhIiAvPgogIDxwYXRoIGQ9Ik0xMi41IDI5TDE4LjUgMjMuNUwyMyAyNy41TDI2LjUgMjQuNUwzMS41IDI5LjUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjMxIiByPSI2LjUiIGZpbGw9IiNmZmZmZmYiIC8+CiAgPHBhdGggZD0iTTMwLjUgMzFIMzUuNU0zMy4zIDI4LjhMMzUuNSAzMUwzMy4zIDMzLjIiIHN0cm9rZT0iI2VhNTgwYyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+Cjwvc3ZnPgo=",
       "theme": "orange",
@@ -65,13 +66,13 @@
         "system.saveFile",
         "backend.process"
       ],
-      "releaseTag": "plugins/image-link-extractor/v0.1.0"
+      "releaseTag": "plugins/image-link-extractor/v0.1.1"
     },
     {
       "id": "input-share",
       "name": "键鼠共享",
       "description": "在已配对的 Windows 电脑之间共享键盘和鼠标，从屏幕边缘切换控制。",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImlzLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzOGJkZjgiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzI1NjNlYiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI2lzLWJnKSIgLz4KICA8cmVjdCB4PSIxMCIgeT0iMTMiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuMiIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjIyIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8cmVjdCB4PSIyNiIgeT0iMTMiIHdpZHRoPSIxMiIgaGVpZ2h0PSIxMCIgcng9IjIuMiIgZmlsbD0iI2ZmZmZmZiIgZmlsbC1vcGFjaXR5PSIwLjIyIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8cGF0aCBkPSJNMjAgMjlIMjhNMjUuNSAyNi41TDI4IDI5TDI1LjUgMzEuNU0yMi41IDI2LjVMMjAgMjlMMjIuNSAzMS41IiBzdHJva2U9IiNmZGUwNDciIHN0cm9rZS13aWR0aD0iMi4xIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CiAgPHBhdGggZD0iTTEzIDM0SDM1IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1vcGFjaXR5PSIwLjciIC8+Cjwvc3ZnPgo=",
       "theme": "blue",
@@ -80,7 +81,7 @@
       "permissions": [
         "backend.process"
       ],
-      "releaseTag": "plugins/input-share/v0.1.0"
+      "releaseTag": "plugins/input-share/v0.1.1"
     },
     {
       "id": "json-agent",
@@ -105,7 +106,7 @@
       "id": "network-quality",
       "name": "网络质量监测",
       "description": "检测公网出口、地理位置、系统连通性、服务可用性与目标连接质量。",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im5xLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMyZGQ0YmYiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA1OTY2OSIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI25xLWJnKSIgLz4KICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIxMiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iMC4zNSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjciIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNjUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8cGF0aCBkPSJNMTIgMjRIMTguNUwyMS41IDE2LjVMMjYgMzEuNUwyOS41IDIyTDMxLjUgMjRIMzYiIHN0cm9rZT0iI2ZkZTA0NyIgc3Ryb2tlLXdpZHRoPSIyLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KPC9zdmc+Cg==",
       "theme": "green",
@@ -115,13 +116,13 @@
         "system.saveFile",
         "backend.process"
       ],
-      "releaseTag": "plugins/network-quality/v0.1.0"
+      "releaseTag": "plugins/network-quality/v0.1.1"
     },
     {
       "id": "port-monitor",
       "name": "端口监测",
       "description": "查看本机监听端口、所属程序和系统服务，并按需关闭进程。",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBtLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM2MGE1ZmEiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFkNGVkOCIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI3BtLWJnKSIgLz4KICA8cmVjdCB4PSIxMSIgeT0iMTMiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxNyIgcng9IjMiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xOCIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuMiIgLz4KICA8cGF0aCBkPSJNMTggMzVIMzBNMjQgMzBWMzUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgLz4KICA8cGF0aCBkPSJNMTUgMjJIMTguNUwyMSAxNy41TDI0LjUgMjUuNUwyNy41IDIwLjVMMjkuNSAyMkgzMyIgc3Ryb2tlPSIjZmRlMDQ3IiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgo8L3N2Zz4K",
       "theme": "blue",
@@ -130,7 +131,7 @@
       "permissions": [
         "backend.process"
       ],
-      "releaseTag": "plugins/port-monitor/v0.1.0"
+      "releaseTag": "plugins/port-monitor/v0.1.1"
     },
     {
       "id": "string-diff",
@@ -149,7 +150,7 @@
       "id": "traffic-monitor",
       "name": "流量观测",
       "description": "查看本机连接和网卡流量，编辑代理服务器与应用分流规则。",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "icon": "logo.svg",
       "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRtLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzYjgyZjYiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFlNDBhZiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI3RtLWJnKSIgLz4KICA8cGF0aCBkPSJNMTYgMzNWMTZNMTYgMTZMMTEuNSAyMC41TTE2IDE2TDIwLjUgMjAuNSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgogIDxwYXRoIGQ9Ik0zMiAxNVYzMk0zMiAzMkwyNy41IDI3LjVNMzIgMzJMMzYuNSAyNy41IiBzdHJva2U9IiNmZGUwNDciIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CiAgPGNpcmNsZSBjeD0iMjQiIGN5PSIyNCIgcj0iMi4yIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuNyIgLz4KPC9zdmc+Cg==",
       "theme": "blue",
@@ -158,7 +159,7 @@
       "permissions": [
         "backend.process"
       ],
-      "releaseTag": "plugins/traffic-monitor/v0.1.0"
+      "releaseTag": "plugins/traffic-monitor/v0.1.1"
     }
   ]
 }

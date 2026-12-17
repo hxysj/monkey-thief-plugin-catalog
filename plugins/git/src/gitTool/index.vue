@@ -7178,6 +7178,9 @@ function showErrorMessage(error) {
 <style scoped>
 .git-status-summary {
   display: flex;
+  flex-shrink: 0;
+  font-size: 13px;
+  line-height: 1.5;
   gap: 18px;
   flex-wrap: wrap;
   padding: 6px;

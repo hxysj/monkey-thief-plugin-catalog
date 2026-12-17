@@ -3,7 +3,7 @@
   "id": "input-share",
   "name": "键鼠共享",
   "description": "在已配对的 Windows 电脑之间共享键盘和鼠标，从屏幕边缘切换控制。",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "icon": "logo.svg",
   "theme": "blue",
   "apiVersion": 1,
@@ -16,5 +16,7 @@
     "command": "bin/input-share-service",
     "mode": "on-demand"
   },
-  "permissions": ["backend.process"]
+  "permissions": [
+    "backend.process"
+  ]
 }

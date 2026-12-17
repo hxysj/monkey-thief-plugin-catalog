@@ -3,7 +3,7 @@
   "id": "git",
   "name": "Git 管理",
   "description": "工作树、分支、提交、归档和贮藏管理。",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "icon": "logo.svg",
   "theme": "rose",
   "apiVersion": 1,
@@ -20,6 +20,7 @@
     "backend.process",
     "storage.read",
     "storage.write",
-    "system.openPath"
+    "system.openPath",
+    "system.selectDirectory"
   ]
 }

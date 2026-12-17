@@ -3,7 +3,7 @@
   "id": "codex-pets",
   "name": "Codex 宠物",
   "description": "管理 Codex 宠物的名称、启用状态和本地文件。",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "icon": "logo.svg",
   "theme": "sky",
   "apiVersion": 1,
