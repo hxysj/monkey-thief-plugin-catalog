@@ -6,6 +6,7 @@
   "version": "0.1.0",
   "icon": "logo.svg",
   "theme": "green",
+  "tags": ["文本", "对比"],
   "apiVersion": 1,
   "minAppVersion": "2.2.4",
   "runtime": "vue-source",

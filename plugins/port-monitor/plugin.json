@@ -6,6 +6,7 @@
   "version": "0.1.1",
   "icon": "logo.svg",
   "theme": "blue",
+  "tags": ["端口", "进程"],
   "apiVersion": 1,
   "minAppVersion": "2.2.6",
   "runtime": "vue-source",
