@@ -1,0 +1,21 @@
+name: 按插件版本触发打包
+on:
+  push:
+    branches: [main]
+    paths: ["plugins/*/plugin.json"]
+permissions:
+  contents: read
+  actions: write
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 检查版本并触发对应插件发布
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: node scripts/dispatch-version-releases.mjs

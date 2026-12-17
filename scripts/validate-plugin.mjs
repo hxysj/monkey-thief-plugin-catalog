@@ -98,6 +98,11 @@ if (!Array.isArray(manifest.permissions)) {
 for (const file of ["package.json", "package-lock.json", "vite.config.js", "src/main.js", ".gitignore"]) {
   if (!existsSync(resolve(pluginRoot, file))) fail(`缺少独立项目文件 ${file}`)
 }
+const packageFile = resolve(pluginRoot, "package.json")
+if (existsSync(packageFile)) {
+  const pkg = JSON.parse(readFileSync(packageFile, "utf8"))
+  if (pkg.version !== manifest.version) fail("package.json 版本必须与 plugin.json 一致")
+}
 if (manifest.backend !== undefined) {
   for (const file of ["backend/Cargo.toml", "backend/Cargo.lock", "backend/src/main.rs"]) {
     if (!existsSync(resolve(pluginRoot, file))) fail(`缺少插件后端文件 ${file}`)

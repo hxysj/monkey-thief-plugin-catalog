@@ -82,3 +82,9 @@ node scripts/generate-catalog.mjs --plugin string-diff --out dist/catalog.json
 - 最低 Monkey Thief 版本
 - UI 源码入口
 - 所需权限
+
+## 插件项目的源码与版本管理
+
+monkey-thief-plugin-catalog 项目统一使用一个 Git 仓库管理所有插件源码。每个插件的 plugin.json.version 独立维护。在 main 分支推送清单版本变化后，工作流仅触发相应插件的打包发布。修改源码但未提高版本号时不会自动发布。新插件首次发布也会触发。package.json 和 Cargo.toml 的版本应与清单保持一致。
+
+Git 管理插件业务位于 plugins/git/backend，仓库列表、分支及贮藏归档均由插件私有数据目录维护。
