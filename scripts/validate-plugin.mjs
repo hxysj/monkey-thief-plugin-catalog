@@ -15,7 +15,7 @@ function fail(message) {
 
 const pluginId = option("--plugin")
 const expectedVersion = option("--version")
-if (!pluginId) {
+if (!/^[a-z0-9][a-z0-9-]*$/.test(pluginId ?? "")) {
   fail("缺少 --plugin")
   process.exit()
 }
@@ -45,7 +45,11 @@ const requiredFields = [
   "entry"
 ]
 for (const field of requiredFields) {
-  if (manifest[field] === undefined || manifest[field] === null || manifest[field] === "") {
+  if (
+    manifest[field] === undefined ||
+    manifest[field] === null ||
+    manifest[field] === ""
+  ) {
     fail(`缺少字段 ${field}`)
   }
 }
@@ -66,7 +70,11 @@ const componentEntry = manifest.entry.component
 if (componentEntry) {
   const entryPath = resolve(pluginRoot, componentEntry)
   const relativeEntry = relative(pluginRoot, entryPath)
-  if (relativeEntry.startsWith("..") || isAbsolute(relativeEntry) || !existsSync(entryPath)) {
+  if (
+    relativeEntry.startsWith("..") ||
+    isAbsolute(relativeEntry) ||
+    !existsSync(entryPath)
+  ) {
     fail(`找不到入口文件 ${componentEntry}`)
   }
 }
@@ -74,13 +82,40 @@ if (componentEntry) {
 if (manifest.icon) {
   const iconPath = resolve(pluginRoot, manifest.icon)
   const relativeIcon = relative(pluginRoot, iconPath)
-  if (relativeIcon.startsWith("..") || isAbsolute(relativeIcon) || !existsSync(iconPath)) {
+  if (
+    relativeIcon.startsWith("..") ||
+    isAbsolute(relativeIcon) ||
+    !existsSync(iconPath)
+  ) {
     fail(`找不到图标文件 ${manifest.icon}`)
   }
 }
 
 if (!Array.isArray(manifest.permissions)) {
   fail("permissions 必须是数组")
+}
+
+for (const file of ["package.json", "package-lock.json", "vite.config.js", "src/main.js", ".gitignore"]) {
+  if (!existsSync(resolve(pluginRoot, file))) fail(`缺少独立项目文件 ${file}`)
+}
+if (manifest.backend !== undefined) {
+  for (const file of ["backend/Cargo.toml", "backend/Cargo.lock", "backend/src/main.rs"]) {
+    if (!existsSync(resolve(pluginRoot, file))) fail(`缺少插件后端文件 ${file}`)
+  }
+  if (!manifest.backend || typeof manifest.backend !== "object") {
+    fail("backend 必须是对象")
+  } else {
+    const cmd = String(manifest.backend.command || "").trim()
+    if (!cmd || !/^bin\/[a-z0-9][a-z0-9-]*(?:\.exe)?$/.test(cmd)) {
+      fail("backend.command 必须指向 bin/ 目录内的相对路径")
+    }
+    if (
+      !Array.isArray(manifest.permissions) ||
+      !manifest.permissions.includes("backend.process")
+    ) {
+      fail("配置了 backend 的插件必须在 permissions 中声明 backend.process")
+    }
+  }
 }
 
 if (!process.exitCode) {

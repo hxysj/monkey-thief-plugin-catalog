@@ -15,6 +15,10 @@
   "permissions": [
     "system.openExternal",
     "system.saveFile",
-    "images.export"
-  ]
+    "backend.process"
+  ],
+  "backend": {
+    "command": "bin/image-link-extractor-service",
+    "mode": "on-demand"
+  }
 }

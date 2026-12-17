@@ -3,3 +3,12 @@ dist/
 .tmp/
 *.zip
 *.sha256
+plugins/*/dist/
+plugins/*/bin/
+plugins/*/backend/target/
+
+.history/
+.env
+.env.*
+!.env.example
+*.log

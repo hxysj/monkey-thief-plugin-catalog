@@ -317,7 +317,8 @@ import {
   Trash2,
   X
 } from 'lucide-vue-next'
-import { codexPetsApi, systemApi } from '@sdk/host-api'
+import { systemApi } from '@sdk/host-api'
+import { codexPetsApi } from "./backend.js"
 import { createMessage } from '@sdk/message'
 
 const pets = ref([])

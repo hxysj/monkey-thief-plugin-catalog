@@ -2,28 +2,15 @@
 
 这个仓库保存 Monkey Thief 可选插件的源代码，并在推送插件版本标签时自动打包并创建 GitHub Release。
 
-## 仓库结构
+## 独立开发
 
-```text
-plugins/
-├─ string-diff/
-│  ├─ plugin.json
-│  └─ src/
-├─ image-link-extractor/
-│  ├─ plugin.json
-│  └─ src/
-└─ coordinate-overlay/
-   ├─ plugin.json
-   └─ src/
+在 plugins 下选择单个项目执行 npm ci 和 npm run dev。npm run build:ui 只编译页面，npm run build 同时构建该插件声明的 Rust 后端。每个项目使用自己的 package-lock.json、Vite 配置、src/sdk 和 .gitignore，可复制到仓库外单独构建。
 
-scripts/
-├─ validate-plugin.mjs
-├─ package-plugin.mjs
-├─ release-context.mjs
-└─ generate-catalog.mjs
-```
-
-每个插件都有独立的 `plugin.json`。插件版本以清单文件为准，发布标签必须包含插件 ID 和版本。
+- 纯前端插件包括 coordinate-overlay、string-diff 和 json-agent。JSON 编辑器通过宿主调用 AI，密钥留在宿主。
+- codex-pets、image-link-extractor、input-share、network-quality、port-monitor、traffic-monitor 各自维护 backend、Cargo.lock 和入口协议。发布使用 Windows runner。
+- 插件后端使用标准输入输出逐行交换 JSON。请求携带 id、method 和 payload。响应携带同一 id、ok 和 result 或 error。主动事件携带 event 和 payload。日志写入 stderr。
+- 新数据使用 MT_PLUGIN_DATA_DIR。宠物与流量观测沿用原工作区及数据库。原生程序与宿主拥有相同的操作系统用户权限，只安装可信来源的插件。
+- 更新 SDK 时同步相应插件的 src/sdk，按插件分别构建验证。迁移后的插件和支持 backend.process 的宿主需配套升级。
 
 ## 发布插件
 
@@ -95,5 +82,3 @@ node scripts/generate-catalog.mjs --plugin string-diff --out dist/catalog.json
 - 最低 Monkey Thief 版本
 - UI 源码入口
 - 所需权限
-
-首批插件源码复制自 Monkey Thief 工具模块。主程序接入插件安装器和插件宿主后，用户才能在应用内安装和使用这些发布包。图片链接提取的 PDF 和 ZIP 导出依赖宿主提供的接口。

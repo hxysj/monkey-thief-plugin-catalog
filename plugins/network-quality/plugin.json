@@ -12,5 +12,12 @@
   "entry": {
     "component": "src/index.vue"
   },
-  "permissions": ["system.saveFile", "network.quality"]
+  "permissions": [
+    "system.saveFile",
+    "backend.process"
+  ],
+  "backend": {
+    "command": "bin/network-quality-service",
+    "mode": "on-demand"
+  }
 }

@@ -1150,7 +1150,8 @@ import {
   Timer,
   Wifi
 } from "lucide-vue-next"
-import { networkQualityApi, systemApi } from '@sdk/host-api'
+import { systemApi } from '@sdk/host-api'
+import { networkQualityApi } from "./backend.js"
 import { createMessage } from '@sdk/message'
 
 const familyOptions = [

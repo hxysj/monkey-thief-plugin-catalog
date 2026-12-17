@@ -370,7 +370,7 @@ import {
   Search,
   Server
 } from "lucide-vue-next"
-import { trafficMonitorApi } from "@sdk/host-api"
+import { trafficMonitorApi } from "./backend.js"
 import TrafficModal from "./TrafficModal.vue"
 import TrafficSettings from "./TrafficSettings.vue"
 

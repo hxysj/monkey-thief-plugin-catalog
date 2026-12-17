@@ -13,7 +13,10 @@
     "component": "src/index.vue"
   },
   "permissions": [
-    "ports.read",
-    "ports.terminate"
-  ]
+    "backend.process"
+  ],
+  "backend": {
+    "command": "bin/port-monitor-service",
+    "mode": "on-demand"
+  }
 }

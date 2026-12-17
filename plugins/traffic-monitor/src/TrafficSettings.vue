@@ -345,7 +345,7 @@
 <script setup>
 import { computed, onMounted, ref } from "vue"
 import { ChevronDown, ChevronUp } from "lucide-vue-next"
-import { trafficMonitorApi } from "@sdk/host-api"
+import { trafficMonitorApi } from "./backend.js"
 import TrafficModal from "./TrafficModal.vue"
 
 const props = defineProps({

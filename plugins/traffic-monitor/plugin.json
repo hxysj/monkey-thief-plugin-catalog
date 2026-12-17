@@ -12,5 +12,11 @@
   "entry": {
     "component": "src/index.vue"
   },
-  "permissions": ["traffic.read", "traffic.write"]
+  "permissions": [
+    "backend.process"
+  ],
+  "backend": {
+    "command": "bin/traffic-monitor-service",
+    "mode": "on-demand"
+  }
 }

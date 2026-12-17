@@ -369,7 +369,7 @@ import {
   TriangleAlert,
   X
 } from "lucide-vue-next"
-import { portsApi } from '@sdk/host-api'
+import { portsApi } from "./backend.js"
 import { createMessage } from '@sdk/message'
 
 const autoRefresh = ref(false)

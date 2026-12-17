@@ -391,7 +391,8 @@ import {
   ZoomIn,
   ZoomOut
 } from "lucide-vue-next"
-import { systemApi, toolboxApi } from "@sdk/host-api"
+import { systemApi } from "@sdk/host-api"
+import { toolboxApi } from "./backend.js"
 import { createMessage } from "@sdk/message"
 import { extractImageLinks } from "./extract-image-links"
 

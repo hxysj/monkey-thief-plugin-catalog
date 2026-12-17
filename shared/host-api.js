@@ -107,10 +107,6 @@ export const systemApi = {
   openPath: (payload) => callHost("system.openPath", payload)
 }
 
-export const toolboxApi = {
-  exportImages: (payload) => callHost("images.export", payload)
-}
-
 export const storageApi = {
   get: (key) => callHost("storage.get", { key }),
   set: (key, value) => callHost("storage.set", { key, value }),
@@ -131,31 +127,8 @@ export const assistantEditorApi = {
   pending: () => callHost("assistant.editorPending")
 }
 
-export const codexPetsApi = {
-  list: () => callHost("codexPets.list"),
-  rename: (payload) => callHost("codexPets.rename", payload),
-  toggle: (payload) => callHost("codexPets.toggle", payload),
-  delete: (payload) => callHost("codexPets.delete", payload)
-}
-
-export const portsApi = {
-  list: () => callHost("ports.list"),
-  terminate: (payload) => callHost("ports.terminate", payload)
-}
-
-export const networkQualityApi = {
-  run: (payload) => callHost("networkQuality.run", payload),
-  cancel: (payload) => callHost("networkQuality.cancel", payload),
-  exportReport: (payload) => callHost("networkQuality.exportReport", payload),
-  onProgress: (listener) => onHostEvent("network-quality:progress", listener)
-}
-
-export const trafficMonitorApi = {
-  snapshot: () => callHost("traffic.snapshot"),
-  installedApps: () => callHost("traffic.installedApps"),
-  appIcons: (payload) => callHost("traffic.appIcons", payload),
-  checkProxy: (payload) => callHost("traffic.checkProxy", payload),
-  getProfile: () => callHost("traffic.getProfile"),
-  saveProfile: (payload) => callHost("traffic.saveProfile", payload),
-  previewRule: (payload) => callHost("traffic.previewRule", payload)
+export const backendApi = {
+  call: (method, payload = {}) => callHost("backend.call", { method, payload }),
+  stop: () => callHost("backend.stop"),
+  onEvent: (listener) => onHostEvent("backend:event", listener)
 }

@@ -9,7 +9,7 @@ import {
   writeFileSync
 } from "node:fs"
 import { createHash } from "node:crypto"
-import { resolve } from "node:path"
+import { basename, resolve } from "node:path"
 import { spawnSync } from "node:child_process"
 
 const root = realpathSync(resolve(import.meta.dirname, ".."))
@@ -25,8 +25,10 @@ function fail(message) {
 
 const pluginId = option("--plugin")
 const expectedVersion = option("--version")
-if (!/^[a-z0-9][a-z0-9-]*$/.test(pluginId ?? "") ||
-    !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(expectedVersion ?? "")) {
+if (
+  !/^[a-z0-9][a-z0-9-]*$/.test(pluginId ?? "") ||
+  !/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(expectedVersion ?? "")
+) {
   fail("需要有效的 --plugin 和 --version")
 }
 
@@ -39,7 +41,13 @@ if (manifest.version !== expectedVersion) {
 
 const validate = spawnSync(
   process.execPath,
-  [resolve(root, "scripts/validate-plugin.mjs"), "--plugin", pluginId, "--version", expectedVersion],
+  [
+    resolve(root, "scripts/validate-plugin.mjs"),
+    "--plugin",
+    pluginId,
+    "--version",
+    expectedVersion
+  ],
   { cwd: root, stdio: "inherit" }
 )
 if (validate.error) {
@@ -49,11 +57,19 @@ if (validate.status !== 0) {
   process.exit(validate.status || 1)
 }
 
+const localVite = resolve(pluginRoot, "node_modules/vite/bin/vite.js")
 const build = spawnSync(
   process.execPath,
-  [resolve(root, "node_modules/vite/bin/vite.js"), "build", "--config", "scripts/vite.plugin.config.mjs"],
+  [
+    existsSync(localVite)
+      ? localVite
+      : resolve(root, "node_modules/vite/bin/vite.js"),
+    "build",
+    "--config",
+    resolve(pluginRoot, "vite.config.js")
+  ],
   {
-    cwd: root,
+    cwd: resolve(root, "plugins", pluginId),
     env: { ...process.env, MT_PLUGIN_ID: pluginId },
     stdio: "inherit"
   }
@@ -70,6 +86,39 @@ if (!existsSync(resolve(distRoot, "index.html"))) {
   fail(`找不到构建入口：${resolve(distRoot, "index.html")}`)
 }
 
+let builtBinary = null
+const backendCargoToml = resolve(pluginRoot, "backend", "Cargo.toml")
+if (manifest.backend) {
+  if (!existsSync(backendCargoToml)) fail("缺少插件独立后端 Cargo.toml")
+  const cargoBuild = spawnSync("cargo", ["build", "--release", "--locked"], {
+    cwd: resolve(pluginRoot, "backend"),
+    stdio: "inherit"
+  })
+  if (cargoBuild.error) {
+    fail(`编译插件后端失败：${cargoBuild.error.message}`)
+  }
+  if (cargoBuild.status !== 0) {
+    process.exit(cargoBuild.status || 1)
+  }
+  const cmdName = String(manifest.backend.command || "").replace(/^bin\//, "")
+  const exeName =
+    process.platform === "win32" && !cmdName.endsWith(".exe")
+      ? `${cmdName}.exe`
+      : cmdName
+  const compiledBin = resolve(
+    process.env.CARGO_TARGET_DIR || resolve(pluginRoot, "backend", "target"),
+    "release",
+    exeName
+  )
+  if (!existsSync(compiledBin)) {
+    fail(`找不到编译后的插件后端程序：${compiledBin}`)
+  }
+  const builtBinDir = resolve(pluginRoot, "bin")
+  mkdirSync(builtBinDir, { recursive: true })
+  builtBinary = resolve(builtBinDir, exeName)
+  cpSync(compiledBin, builtBinary)
+}
+
 const stagingParent = resolve(root, ".tmp")
 mkdirSync(stagingParent, { recursive: true })
 if (realpathSync(stagingParent) !== stagingParent) {
@@ -80,9 +129,17 @@ mkdirSync(outDir, { recursive: true })
 const archiveName = `monkey-thief-plugin-${pluginId}-${expectedVersion}.zip`
 const archivePath = resolve(outDir, archiveName)
 
-const stagedRoot = mkdtempSync(resolve(stagingParent, `${pluginId}-${expectedVersion}-`))
+const stagedRoot = mkdtempSync(
+  resolve(stagingParent, `${pluginId}-${expectedVersion}-`)
+)
 try {
   cpSync(distRoot, resolve(stagedRoot, "ui"), { recursive: true })
+  const archiveEntries = ["plugin.json", "ui"]
+  if (builtBinary) {
+    mkdirSync(resolve(stagedRoot, "bin"))
+    cpSync(builtBinary, resolve(stagedRoot, "bin", basename(builtBinary)))
+    archiveEntries.push("bin")
+  }
   if (manifest.icon) {
     const iconSrc = resolve(pluginRoot, manifest.icon)
     if (existsSync(iconSrc)) {
@@ -102,15 +159,24 @@ try {
 
   rmSync(archivePath, { force: true })
   rmSync(`${archivePath}.sha256`, { force: true })
-  const archive = process.platform === "win32"
-    ? spawnSync(resolve(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe"), ["-a", "-c", "-f", archivePath, "plugin.json", "ui"], {
-        cwd: stagedRoot,
-        stdio: "inherit"
-      })
-    : spawnSync("zip", ["-q", "-r", archivePath, "plugin.json", "ui"], {
-        cwd: stagedRoot,
-        stdio: "inherit"
-      })
+  const archive =
+    process.platform === "win32"
+      ? spawnSync(
+          resolve(
+            process.env.SystemRoot || "C:\\Windows",
+            "System32",
+            "tar.exe"
+          ),
+          ["-a", "-c", "-f", archivePath, ...archiveEntries],
+          {
+            cwd: stagedRoot,
+            stdio: "inherit"
+          }
+        )
+      : spawnSync("zip", ["-q", "-r", archivePath, ...archiveEntries], {
+          cwd: stagedRoot,
+          stdio: "inherit"
+        })
   if (archive.error) {
     fail(`创建 ZIP 失败：${archive.error.message}`)
   }
@@ -118,7 +184,9 @@ try {
     fail("创建 ZIP 失败")
   }
 
-  const sha256 = createHash("sha256").update(readFileSync(archivePath)).digest("hex")
+  const sha256 = createHash("sha256")
+    .update(readFileSync(archivePath))
+    .digest("hex")
   writeFileSync(`${archivePath}.sha256`, `${sha256}  ${archiveName}\n`, "utf8")
   console.log(`已生成 ${archivePath}`)
   console.log(`SHA-256 ${sha256}`)

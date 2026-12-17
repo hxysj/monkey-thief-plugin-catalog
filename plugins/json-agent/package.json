@@ -1,0 +1,18 @@
+{
+  "name": "json-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:ui": "vite build"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "lucide-vue-next": "^0.468.0",
+    "vite": "^6.3.5",
+    "vue": "^3.5.13",
+    "less": "^4.4.1"
+  }
+}
