@@ -68,6 +68,22 @@
       "releaseTag": "plugins/json-agent/v0.1.0"
     },
     {
+      "id": "network-quality",
+      "name": "网络质量监测",
+      "description": "检测公网出口、地理位置、系统连通性、服务可用性与目标连接质量。",
+      "version": "0.1.0",
+      "icon": "logo.svg",
+      "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im5xLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMyZGQ0YmYiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzA1OTY2OSIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI25xLWJnKSIgLz4KICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIxMiIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iMC4zNSIgc3Ryb2tlLXdpZHRoPSIyIiAvPgogIDxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjciIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNjUiIHN0cm9rZS13aWR0aD0iMiIgLz4KICA8cGF0aCBkPSJNMTIgMjRIMTguNUwyMS41IDE2LjVMMjYgMzEuNUwyOS41IDIyTDMxLjUgMjRIMzYiIHN0cm9rZT0iI2ZkZTA0NyIgc3Ryb2tlLXdpZHRoPSIyLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KPC9zdmc+Cg==",
+      "theme": "green",
+      "apiVersion": 1,
+      "minAppVersion": "2.2.6",
+      "permissions": [
+        "system.saveFile",
+        "network.quality"
+      ],
+      "releaseTag": "plugins/network-quality/v0.1.0"
+    },
+    {
       "id": "port-monitor",
       "name": "端口监测",
       "description": "查看本机监听端口、所属程序和系统服务，并按需关闭进程。",
@@ -95,6 +111,22 @@
       "minAppVersion": "2.2.4",
       "permissions": [],
       "releaseTag": "plugins/string-diff/v0.1.0"
+    },
+    {
+      "id": "traffic-monitor",
+      "name": "流量观测",
+      "description": "查看本机连接和网卡流量，编辑代理服务器与应用分流规则。",
+      "version": "0.1.0",
+      "icon": "logo.svg",
+      "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRtLWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzYjgyZjYiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFlNDBhZiIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI3RtLWJnKSIgLz4KICA8cGF0aCBkPSJNMTYgMzNWMTZNMTYgMTZMMTEuNSAyMC41TTE2IDE2TDIwLjUgMjAuNSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPgogIDxwYXRoIGQ9Ik0zMiAxNVYzMk0zMiAzMkwyNy41IDI3LjVNMzIgMzJMMzYuNSAyNy41IiBzdHJva2U9IiNmZGUwNDciIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIC8+CiAgPGNpcmNsZSBjeD0iMjQiIGN5PSIyNCIgcj0iMi4yIiBmaWxsPSIjZmZmZmZmIiBmaWxsLW9wYWNpdHk9IjAuNyIgLz4KPC9zdmc+Cg==",
+      "theme": "blue",
+      "apiVersion": 1,
+      "minAppVersion": "2.2.6",
+      "permissions": [
+        "traffic.read",
+        "traffic.write"
+      ],
+      "releaseTag": "plugins/traffic-monitor/v0.1.0"
     }
   ]
 }
