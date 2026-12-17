@@ -135,3 +135,8 @@ export const codexPetsApi = {
   toggle: payload => callHost('codexPets.toggle', payload),
   delete: payload => callHost('codexPets.delete', payload)
 }
+
+export const portsApi = {
+  list: () => callHost('ports.list'),
+  terminate: payload => callHost('ports.terminate', payload)
+}
