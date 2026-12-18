@@ -85,6 +85,29 @@
       "releaseTag": "plugins/image-link-extractor/v0.1.1"
     },
     {
+      "id": "image-workbench",
+      "name": "图片工作台",
+      "description": "使用官方账号通过 Web 或 Codex 生成、编辑图片，管理与导出任务。",
+      "version": "0.1.0",
+      "icon": "logo.svg",
+      "iconDataUrl": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Iml3LWJnIiB4MT0iNiIgeTE9IjYiIHgyPSI0MiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzOGJkZjgiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAyODRjNyIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI2l3LWJnKSIgLz4KICA8cmVjdCB4PSIxMSIgeT0iMTMiIHdpZHRoPSIyNiIgaGVpZ2h0PSIyMiIgcng9IjQiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4yIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS13aWR0aD0iMi4yIiAvPgogIDxjaXJjbGUgY3g9IjE4LjUiIGN5PSIyMC41IiByPSIyLjYiIGZpbGw9IiNmZGUwNDciIC8+CiAgPHBhdGggZD0iTTEyLjUgMzBMMTkgMjMuNUwyNC41IDI5TDI5LjUgMjQuNUwzNS41IDMwLjUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KPC9zdmc+Cg==",
+      "theme": "sky",
+      "tags": [
+        "文生图",
+        "图片编辑"
+      ],
+      "apiVersion": 1,
+      "minAppVersion": "2.2.6",
+      "permissions": [
+        "backend.process",
+        "codex.accounts",
+        "system.selectFile",
+        "system.saveFile",
+        "system.openExternal"
+      ],
+      "releaseTag": "plugins/image-workbench/v0.1.0"
+    },
+    {
       "id": "input-share",
       "name": "键鼠共享",
       "description": "在已配对的 Windows 电脑之间共享键盘和鼠标，从屏幕边缘切换控制。",

@@ -140,6 +140,11 @@ try {
     cpSync(builtBinary, resolve(stagedRoot, "bin", basename(builtBinary)))
     archiveEntries.push("bin")
   }
+  const assetsSrc = resolve(pluginRoot, "assets")
+  if (existsSync(assetsSrc)) {
+    cpSync(assetsSrc, resolve(stagedRoot, "assets"), { recursive: true })
+    archiveEntries.push("assets")
+  }
   if (manifest.icon) {
     const iconSrc = resolve(pluginRoot, manifest.icon)
     if (existsSync(iconSrc)) {

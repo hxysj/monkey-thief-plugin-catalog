@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "image-workbench",
+  "name": "图片工作台",
+  "description": "使用官方账号通过 Web 或 Codex 生成、编辑图片，管理与导出任务。",
+  "version": "0.1.0",
+  "icon": "logo.svg",
+  "theme": "sky",
+  "tags": ["文生图", "图片编辑"],
+  "apiVersion": 1,
+  "minAppVersion": "2.2.6",
+  "runtime": "vue-source",
+  "entry": {
+    "component": "src/index.vue"
+  },
+  "backend": {
+    "command": "bin/image-workbench-service",
+    "mode": "on-demand"
+  },
+  "permissions": [
+    "backend.process",
+    "codex.accounts",
+    "system.selectFile",
+    "system.saveFile",
+    "system.openExternal"
+  ]
+}
