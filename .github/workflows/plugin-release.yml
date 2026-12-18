@@ -71,6 +71,23 @@ jobs:
           PLUGIN_ID: ${{ steps.release.outputs.plugin_id }}
         run: npm run catalog -- --plugin "$PLUGIN_ID" --out dist/catalog.json
 
+      - name: 准备更新日志
+        env:
+          PLUGIN_ID: ${{ steps.release.outputs.plugin_id }}
+          PLUGIN_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          notes_file="$(mktemp)"
+          node scripts/read-changelog.mjs \
+            --plugin "$PLUGIN_ID" \
+            --version "$PLUGIN_VERSION" \
+            --out "$notes_file"
+          echo "RELEASE_NOTES_FILE=$notes_file" >> "$GITHUB_ENV"
+          if [[ -s "$notes_file" ]]; then
+            echo "已读取 $PLUGIN_ID v$PLUGIN_VERSION 的更新日志。"
+          else
+            echo "未找到 $PLUGIN_ID v$PLUGIN_VERSION 的更新日志，将使用自动生成的说明。"
+          fi
+
       - name: 创建或更新 GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -83,9 +100,17 @@ jobs:
             "dist/catalog.json"
           )
           title="${PLUGIN_ID} v${PLUGIN_VERSION}"
+          if [[ -s "$RELEASE_NOTES_FILE" ]]; then
+            notes_args=(--notes-file "$RELEASE_NOTES_FILE")
+          else
+            notes_args=(--generate-notes)
+          fi
 
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             echo "Release $RELEASE_TAG 已存在，改为覆盖上传产物。"
+            if [[ -s "$RELEASE_NOTES_FILE" ]]; then
+              gh release edit "$RELEASE_TAG" --notes-file "$RELEASE_NOTES_FILE" --title "$title"
+            fi
             gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber
             exit 0
           fi
@@ -101,14 +126,17 @@ jobs:
           if gh release create "$RELEASE_TAG" \
             "${assets[@]}" \
             "${release_flags[@]}" \
-            --title "$title" \
-            --generate-notes; then
+            "${notes_args[@]}" \
+            --title "$title"; then
             exit 0
           fi
 
           echo "创建 Release 失败，检查是否已被并发流程创建。"
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             echo "Release $RELEASE_TAG 已存在，改为覆盖上传产物。"
+            if [[ -s "$RELEASE_NOTES_FILE" ]]; then
+              gh release edit "$RELEASE_TAG" --notes-file "$RELEASE_NOTES_FILE" --title "$title"
+            fi
             gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber
           else
             exit 1

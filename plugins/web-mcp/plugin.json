@@ -3,7 +3,7 @@
   "id": "web-mcp",
   "name": "网页端 MCP",
   "description": "连接 ChatGPT 和 Gemini 网页端，授权调用 AI Manager 的读写、终端与浏览器工具。",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "icon": "logo.png",
   "theme": "sky",
   "tags": [

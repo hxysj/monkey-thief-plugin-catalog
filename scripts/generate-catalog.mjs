@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, extname, resolve } from "node:path"
+import { readChangelogNotes } from "./read-changelog.mjs"
 
 function readIconDataUrl(pluginDir, iconRelPath) {
   if (!iconRelPath) return ""
@@ -56,6 +57,8 @@ const plugins = readdirSync(pluginsRoot, { withFileTypes: true })
       permissions: manifest.permissions || [],
       releaseTag: tag
     }
+    const changelog = readChangelogNotes(id, manifest.version)
+    if (changelog) item.changelog = changelog
     if (!releasePlugin) return item
 
     const archive = `monkey-thief-plugin-${id}-${manifest.version}.zip`

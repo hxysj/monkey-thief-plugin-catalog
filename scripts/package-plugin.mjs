@@ -162,6 +162,12 @@ try {
     "utf8"
   )
 
+  const changelogPath = resolve(pluginRoot, "CHANGELOG.md")
+  if (existsSync(changelogPath)) {
+    cpSync(changelogPath, resolve(stagedRoot, "CHANGELOG.md"))
+    archiveEntries.push("CHANGELOG.md")
+  }
+
   rmSync(archivePath, { force: true })
   rmSync(`${archivePath}.sha256`, { force: true })
   const archive =

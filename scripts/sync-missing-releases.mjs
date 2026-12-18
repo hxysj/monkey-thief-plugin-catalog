@@ -1,6 +1,7 @@
 import { execFileSync, spawnSync } from "node:child_process"
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { resolve } from "node:path"
+import { readChangelogNotes } from "./read-changelog.mjs"
 
 const root = resolve(import.meta.dirname, "..")
 const pluginsRoot = resolve(root, "plugins")
@@ -108,8 +109,25 @@ for (const item of pending) {
   const shaPath = `dist/${item.shaName}`
   const catalogPath = "dist/catalog.json"
 
+  const changelog = readChangelogNotes(item.id, item.version)
   const existsRelease = releaseByTag.has(item.tag)
   if (existsRelease) {
+    if (changelog) {
+      const edit = spawnSync(
+        "gh",
+        [
+          "release",
+          "edit",
+          item.tag,
+          "--notes",
+          changelog,
+          "--title",
+          `${item.id} v${item.version}`
+        ],
+        { cwd: root, stdio: "inherit" }
+      )
+      if (edit.status !== 0) process.exit(edit.status || 1)
+    }
     const upload = spawnSync(
       "gh",
       [
@@ -135,9 +153,10 @@ for (const item of pending) {
       "--target",
       process.env.GITHUB_SHA || "main",
       "--title",
-      `${item.id} v${item.version}`,
-      "--generate-notes"
+      `${item.id} v${item.version}`
     ]
+    if (changelog) args.push("--notes", changelog)
+    else args.push("--generate-notes")
     if (String(item.version).includes("-")) {
       args.push("--prerelease")
     }
@@ -151,6 +170,22 @@ for (const item of pending) {
       if (existing.status !== 0) process.exit(create.status || 1)
 
       console.log(`Release ${item.tag} 已存在，改为覆盖上传产物。`)
+      if (changelog) {
+        const edit = spawnSync(
+          "gh",
+          [
+            "release",
+            "edit",
+            item.tag,
+            "--notes",
+            changelog,
+            "--title",
+            `${item.id} v${item.version}`
+          ],
+          { cwd: root, stdio: "inherit" }
+        )
+        if (edit.status !== 0) process.exit(edit.status || 1)
+      }
       const upload = spawnSync(
         "gh",
         ["release", "upload", item.tag, zipPath, shaPath, catalogPath, "--clobber"],
