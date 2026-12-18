@@ -5,7 +5,10 @@ use serde_json::Value;
 mod profile;
 mod proxy_check;
 
-pub use profile::{get_profile, preview_rule, save_profile};
+pub use profile::{
+    backup_export, backup_manifest, backup_restore, backup_validate, get_profile, preview_rule,
+    save_profile,
+};
 pub use proxy_check::check_proxy;
 
 #[cfg(target_os = "windows")]

@@ -1,3 +1,4 @@
+mod backup;
 mod core;
 mod events;
 mod lan_share;
@@ -12,6 +13,10 @@ async fn dispatch(app:events::EventSink,registry:&LanShareServerRegistry,paths:&
  let payload=Some(req["payload"].clone());
  match method {
  "ping"=>Ok(json!({"pong":true})),
+ "backup.manifest"=>Ok(backup::manifest()),
+ "backup.export"=>backup::export_data(registry,paths,&payload.unwrap_or_default()).await,
+ "backup.validate"=>Ok(backup::validate_backup(registry,paths,&payload.unwrap_or_default()).await),
+ "backup.restore"=>backup::restore_backup(registry,paths,&payload.unwrap_or_default()).await,
  "send-message"=>lan_share::send_message(app,registry,paths,payload.unwrap_or_default()).await,
  "retry-message"=>lan_share::retry_message(app,registry,paths,payload.unwrap_or_default()).await,
  "file-info"=>lan_share::file_info(payload.unwrap_or_default()).await,

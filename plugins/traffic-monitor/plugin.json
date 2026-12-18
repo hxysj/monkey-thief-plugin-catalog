@@ -19,5 +19,6 @@
   "backend": {
     "command": "bin/traffic-monitor-service",
     "mode": "on-demand"
-  }
+  },
+  "backup": true
 }

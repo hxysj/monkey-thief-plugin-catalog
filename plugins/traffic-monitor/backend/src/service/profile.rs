@@ -447,3 +447,290 @@ mod tests {
         std::fs::remove_dir(path).unwrap();
     }
 }
+
+pub const BACKUP_PLUGIN_ID: &str = "traffic-monitor";
+pub const BACKUP_FORMAT_VERSION: u64 = 1;
+
+pub fn backup_manifest() -> Value {
+    json!({
+        "supported": true,
+        "formatVersion": BACKUP_FORMAT_VERSION,
+        "title": "流量观测配置与分流规则"
+    })
+}
+
+fn check_sqlite_integrity(connection: &Connection) -> Result<(), ManagerError> {
+    let status: String =
+        connection.query_row("PRAGMA integrity_check", [], |row| row.get(0))?;
+    if !status.eq_ignore_ascii_case("ok") {
+        return Err(invalid(format!("流量配置数据库完整性校验失败：{status}")));
+    }
+    Ok(())
+}
+
+fn read_profile_snapshot(root: &Path) -> Result<(u64, Config), ManagerError> {
+    let path = root.join("traffic-profile.sqlite");
+    if !path.try_exists()? {
+        return Ok((0, Config::default()));
+    }
+    let connection =
+        Connection::open_with_flags(&path, rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+    check_sqlite_integrity(&connection)?;
+    let initialized = connection.query_row(
+        "SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE type = 'table' AND name = 'profile')",
+        [],
+        |row| row.get::<_, bool>(0),
+    )?;
+    if !initialized {
+        return Ok((0, Config::default()));
+    }
+    // 事务内读取，在 WAL 模式下也能拿到一致快照。
+    let tx = connection.unchecked_transaction()?;
+    let result = read_profile(&tx)?;
+    tx.commit()?;
+    Ok(result)
+}
+
+pub async fn backup_export(root: &Path, payload: Value) -> Result<Value, ManagerError> {
+    if let Some(version) = payload.get("formatVersion").and_then(Value::as_u64) {
+        if version != BACKUP_FORMAT_VERSION {
+            return Err(invalid(format!("不支持的备份格式版本：{version}")));
+        }
+    }
+    let root = root.to_path_buf();
+    tokio::task::spawn_blocking(move || {
+        let (revision, config) = read_profile_snapshot(&root)?;
+        Ok(json!({
+            "revision": revision,
+            "config": config
+        }))
+    })
+    .await
+    .map_err(|error| invalid(error.to_string()))?
+}
+
+fn parse_backup_entry(entry: &Value) -> Result<(u64, Config), String> {
+    if let Some(plugin_id) = entry.get("pluginId").and_then(Value::as_str) {
+        if !plugin_id.is_empty() && plugin_id != BACKUP_PLUGIN_ID {
+            return Err(format!("插件标识不匹配：{plugin_id}"));
+        }
+    }
+    let format_version = entry
+        .get("formatVersion")
+        .and_then(Value::as_u64)
+        .ok_or_else(|| "缺少备份格式版本".to_string())?;
+    if format_version != BACKUP_FORMAT_VERSION {
+        return Err(format!(
+            "不支持的备份格式版本 v{format_version}（当前仅支持 v{BACKUP_FORMAT_VERSION}）"
+        ));
+    }
+    let data = entry
+        .get("data")
+        .and_then(Value::as_object)
+        .ok_or_else(|| "备份数据损坏：缺少 data 对象".to_string())?;
+    let revision = data.get("revision").and_then(Value::as_u64).unwrap_or(0);
+    let raw_config = data
+        .get("config")
+        .cloned()
+        .ok_or_else(|| "备份数据损坏：缺少 config 字段".to_string())?;
+    let config: Config = serde_json::from_value(raw_config)
+        .map_err(|err| format!("备份数据损坏：配置结构无效（{err}）"))?;
+    compile(&config).map_err(|err| format!("备份配置校验失败：{err}"))?;
+    Ok((revision, config))
+}
+
+pub async fn backup_validate(root: &Path, entry: Value) -> Result<Value, ManagerError> {
+    let root = root.to_path_buf();
+    tokio::task::spawn_blocking(move || {
+        let local = read_profile_snapshot(&root);
+        let (local_summary, has_local) = match local {
+            Ok((rev, cfg)) => {
+                let has = rev > 0 || !cfg.proxies.is_empty() || !cfg.rules.is_empty();
+                (
+                    format!(
+                        "当前本机：{} 个代理服务器，{} 条分流规则，默认策略 {}（修订号 {}）。",
+                        cfg.proxies.len(),
+                        cfg.rules.len(),
+                        cfg.default_action,
+                        rev
+                    ),
+                    has,
+                )
+            }
+            Err(err) => (format!("读取本机流量配置失败：{err}"), true),
+        };
+
+        let (backup_rev, backup_cfg) = match parse_backup_entry(&entry) {
+            Ok(parsed) => parsed,
+            Err(message) => {
+                return Ok(json!({
+                    "available": true,
+                    "compatible": false,
+                    "conflict": true,
+                    "message": message,
+                    "currentSummary": local_summary,
+                    "backupSummary": "备份数据校验未通过。"
+                }));
+            }
+        };
+
+        let backup_summary = format!(
+            "备份包含：{} 个代理服务器，{} 条分流规则，默认策略 {}（修订号 {}）。",
+            backup_cfg.proxies.len(),
+            backup_cfg.rules.len(),
+            backup_cfg.default_action,
+            backup_rev
+        );
+
+        Ok(json!({
+            "available": true,
+            "compatible": true,
+            "conflict": has_local,
+            "message": if has_local { "恢复将覆盖当前代理与分流规则配置，请确认。" } else { "" },
+            "currentSummary": local_summary,
+            "backupSummary": backup_summary
+        }))
+    })
+    .await
+    .map_err(|error| invalid(error.to_string()))?
+}
+
+pub async fn backup_restore(root: &Path, entry: Value) -> Result<Value, ManagerError> {
+    let (backup_rev, config) = parse_backup_entry(&entry).map_err(invalid)?;
+    let body = serde_json::to_string(&config)?;
+    let root = root.to_path_buf();
+    tokio::task::spawn_blocking(move || {
+        std::fs::create_dir_all(&root)?;
+        let path = root.join("traffic-profile.sqlite");
+        let mut connection = Connection::open(&path)?;
+        check_sqlite_integrity(&connection)?;
+        let tx = connection.transaction_with_behavior(TransactionBehavior::Immediate)?;
+        tx.execute_batch(
+            "CREATE TABLE IF NOT EXISTS profile (
+            id INTEGER PRIMARY KEY CHECK(id = 1), revision INTEGER NOT NULL, config TEXT NOT NULL
+        );",
+        )?;
+        let (current_rev, _) = read_profile(&tx)?;
+        let next_rev = current_rev.saturating_add(1).max(backup_rev);
+        tx.execute(
+            "INSERT INTO profile(id, revision, config) VALUES(1, ?1, ?2)
+             ON CONFLICT(id) DO UPDATE SET revision = excluded.revision, config = excluded.config",
+            params![next_rev, body],
+        )?;
+        tx.commit()?;
+        Ok(json!({
+            "restored": true,
+            "revision": next_rev,
+            "proxies": config.proxies.len(),
+            "rules": config.rules.len()
+        }))
+    })
+    .await
+    .map_err(|error| invalid(error.to_string()))?
+}
+
+#[cfg(test)]
+mod backup_tests {
+    use super::*;
+
+    fn sample_config() -> Value {
+        json!({
+            "proxies": [{"id": "p1", "address": "127.0.0.1", "port": 7890, "protocol": "socks5"}],
+            "rules": [{
+                "id": "r1",
+                "name": "Dev",
+                "enabled": true,
+                "applications": "code.exe",
+                "hosts": "*.example.com",
+                "ports": "443",
+                "action": "p1"
+            }],
+            "defaultAction": "direct"
+        })
+    }
+
+    #[test]
+    fn backup_round_trip_empty_conflict_and_validation() {
+        let src = std::env::temp_dir().join(format!("tm-backup-src-{}", uuid::Uuid::new_v4()));
+        let dst = std::env::temp_dir().join(format!("tm-backup-dst-{}", uuid::Uuid::new_v4()));
+        std::fs::create_dir_all(&src).unwrap();
+        std::fs::create_dir_all(&dst).unwrap();
+
+        let rt = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .unwrap();
+        rt.block_on(async {
+            // 空库导出和恢复
+            let empty_data = backup_export(&src, json!({ "formatVersion": 1 }))
+                .await
+                .unwrap();
+            let empty_entry = json!({
+                "pluginId": "traffic-monitor",
+                "formatVersion": 1,
+                "manifest": backup_manifest(),
+                "data": empty_data
+            });
+            let v_empty = backup_validate(&dst, empty_entry.clone()).await.unwrap();
+            assert_eq!(v_empty["compatible"], true);
+            assert_eq!(v_empty["conflict"], false);
+
+            // 写入配置后导出并恢复
+            save_profile(&src, json!({ "expectedRevision": 0, "config": sample_config() }))
+                .await
+                .unwrap();
+            let data = backup_export(&src, json!({ "formatVersion": 1 }))
+                .await
+                .unwrap();
+            let entry = json!({
+                "pluginId": "traffic-monitor",
+                "formatVersion": 1,
+                "manifest": backup_manifest(),
+                "data": data
+            });
+            let v1 = backup_validate(&dst, entry.clone()).await.unwrap();
+            assert_eq!(v1["compatible"], true);
+            assert_eq!(v1["conflict"], false);
+
+            let res = backup_restore(&dst, entry.clone()).await.unwrap();
+            assert_eq!(res["restored"], true);
+            let loaded = get_profile(&dst).await.unwrap();
+            assert_eq!(loaded["config"]["proxies"][0]["id"], "p1");
+
+            // 已有数据时检测冲突
+            let v2 = backup_validate(&dst, entry).await.unwrap();
+            assert_eq!(v2["conflict"], true);
+
+            // 不兼容版本与损坏规则拒绝恢复并保留原数据
+            let bad_ver = json!({
+                "pluginId": "traffic-monitor",
+                "formatVersion": 2,
+                "data": { "revision": 1, "config": sample_config() }
+            });
+            assert_eq!(
+                backup_validate(&dst, bad_ver.clone()).await.unwrap()["compatible"],
+                false
+            );
+            assert!(backup_restore(&dst, bad_ver).await.is_err());
+
+            let mut broken_cfg = sample_config();
+            broken_cfg["rules"][0]["action"] = json!("nonexistent-proxy");
+            let bad_data = json!({
+                "pluginId": "traffic-monitor",
+                "formatVersion": 1,
+                "data": { "revision": 2, "config": broken_cfg }
+            });
+            assert_eq!(
+                backup_validate(&dst, bad_data.clone()).await.unwrap()["compatible"],
+                false
+            );
+            assert!(backup_restore(&dst, bad_data).await.is_err());
+
+            let still_ok = get_profile(&dst).await.unwrap();
+            assert_eq!(still_ok["config"]["proxies"][0]["id"], "p1");
+        });
+
+        let _ = std::fs::remove_dir_all(&src);
+        let _ = std::fs::remove_dir_all(&dst);
+    }
+}

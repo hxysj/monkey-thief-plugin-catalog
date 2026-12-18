@@ -52,7 +52,7 @@ pub const EVENT_INCOMING_TRANSFER_PROGRESS: &str = "lan-share:incoming-transfer-
 #[derive(Clone)]
 pub struct LanShareServerRegistry {
     inner: Arc<Mutex<LanShareRuntime>>,
-    storage: Arc<Mutex<()>>,
+    pub(crate) storage: Arc<Mutex<()>>,
     uploads: Arc<Mutex<HashMap<String, std::sync::Weak<Mutex<()>>>>>,
     transfer: Arc<transfer::Control>,
 }

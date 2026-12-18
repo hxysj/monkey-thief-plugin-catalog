@@ -393,7 +393,7 @@ import simoAvatarUrl from "../logo.png?url"
 import { ElButton } from "element-plus"
 import "element-plus/es/components/button/style/css"
 import MarkdownContent from "@/components/MarkdownContent.vue"
-import { backendApi } from "@sdk/host-api"
+import { backendApi, systemApi } from "@sdk/host-api"
 import { createMessage } from "@sdk/message"
 
 const emit = defineEmits(["status-change"])
@@ -506,6 +506,23 @@ async function manageDirectSkill(action) {
   if (skillAction.value) return
   skillAction.value = action
   try {
+    if (action === "export") {
+      const targetPath = await systemApi.saveFile({
+        title: "导出 SIMO Browser Control Skill",
+        defaultPath: "simo-browser-control.zip",
+        filters: [{ name: "ZIP 压缩包", extensions: ["zip"] }]
+      })
+      if (!targetPath) return
+      const result = await backendApi.call("export-direct-skill", {
+        targetPath
+      })
+      if (!result?.canceled) {
+        createMessage.success(
+          `SIMO Skill 导出成功，已保存到 ${result.filePath || targetPath}`
+        )
+      }
+      return
+    }
     const result = await backendApi.call(`${action}-direct-skill`, {})
     if (action === "install") {
       createMessage.success(
@@ -548,10 +565,7 @@ async function toggleService() {
   working.value = "service"
   failure.value = ""
   try {
-    await backendApi.call(
-      status.value.enabled ? "disconnect" : "start",
-      {}
-    )
+    await backendApi.call(status.value.enabled ? "disconnect" : "start", {})
     await refresh()
   } catch (error) {
     failure.value = error.message || String(error)
@@ -680,9 +694,6 @@ function refreshOnFocus() {
 }
 
 onMounted(() => {
-  unsubscribeSkillStatus = subscribe("state:changed", (state) => {
-    if (Array.isArray(state?.skills)) void refreshDirectSkillStatus()
-  })
   void refresh()
   void loadHistory()
   void refreshDirectSkillStatus()
@@ -695,7 +706,6 @@ onMounted(() => {
 onUnmounted(() => {
   clearInterval(timer)
   window.removeEventListener("focus", refreshOnFocus)
-  unsubscribeSkillStatus?.()
   skillStatusRevision++
 })
 

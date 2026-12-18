@@ -1,3 +1,4 @@
+mod backup;
 mod core;
 mod git_tool;
 
@@ -13,10 +14,16 @@ async fn dispatch(mut req: Value) -> Result<Value, ManagerError> {
     if method == "ping" {
         return Ok(json!({"pong":true}));
     }
+    if method == "backup.manifest" {
+        return Ok(backup::manifest());
+    }
     let root = std::env::var_os("MT_PLUGIN_DATA_DIR")
         .ok_or_else(|| ManagerError::System("缺少插件数据路径".into()))?;
     let paths = resolve_app_paths(std::path::Path::new(&root));
     match method {
+        "backup.export" => backup::export_data(&paths, &payload),
+        "backup.validate" => Ok(backup::validate_backup(&paths, &payload)),
+        "backup.restore" => backup::restore_backup(&paths, &payload),
         "status" => git_tool::get_status(&paths, repos, payload).await,
         "worktree-diff" => git_tool::get_worktree_diff(&paths, repos, payload).await,
         "branch-diff" => git_tool::get_branch_diff(&paths, repos, payload).await,

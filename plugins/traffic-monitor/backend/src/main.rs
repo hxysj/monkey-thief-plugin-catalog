@@ -12,19 +12,27 @@ pub enum ManagerError {
     #[error("{0}")]
     Sqlite(#[from] rusqlite::Error),
 }
-fn host_root() -> Result<std::path::PathBuf, ManagerError> {
-    std::env::var_os("MT_HOST_DATA_DIR")
+fn plugin_data_root() -> Result<std::path::PathBuf, ManagerError> {
+    let dir: std::path::PathBuf = std::env::var_os("MT_PLUGIN_DATA_DIR")
         .map(Into::into)
-        .ok_or_else(|| ManagerError::System("缺少宿主数据路径".into()))
+        .ok_or_else(|| ManagerError::System("缺少插件数据路径".into()))?;
+    std::fs::create_dir_all(&dir)?;
+    Ok(dir)
 }
 async fn dispatch(req: Value) -> Result<Value, ManagerError> {
     let method = req["method"].as_str().unwrap_or_default();
     if method == "ping" {
         return Ok(json!({"pong":true}));
     }
+    if method == "backup.manifest" {
+        return Ok(service::backup_manifest());
+    }
     let payload = req["payload"].clone();
-    let root = host_root()?;
+    let root = plugin_data_root()?;
     match method {
+        "backup.export" => service::backup_export(&root, payload).await,
+        "backup.validate" => service::backup_validate(&root, payload).await,
+        "backup.restore" => service::backup_restore(&root, payload).await,
         "snapshot" => service::snapshot().await,
         "installedApps" => service::installed_apps().await,
         "appIcons" => service::app_icons(payload).await,

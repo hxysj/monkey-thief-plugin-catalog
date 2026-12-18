@@ -67,8 +67,8 @@ fn main() {
             let sink = sink.clone();
             tokio::spawn(async move {
                 let response = match bridge.dispatch(&sink, &method, payload.as_ref()).await {
-                    Ok(result) => json!({ "id": id, "result": result }),
-                    Err(error) => json!({ "id": id, "error": error.to_string() }),
+                    Ok(result) => json!({ "id": id, "ok": true, "result": result }),
+                    Err(error) => json!({ "id": id, "ok": false, "error": error.to_string() }),
                 };
                 let _ = output(&response);
             });

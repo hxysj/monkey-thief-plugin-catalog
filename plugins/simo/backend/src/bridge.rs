@@ -39,6 +39,8 @@ pub enum SimoError {
     Io(#[from] std::io::Error),
     #[error(transparent)]
     Json(#[from] serde_json::Error),
+    #[error(transparent)]
+    Zip(#[from] zip::result::ZipError),
 }
 
 fn error(message: &str) -> SimoError {
@@ -101,7 +103,7 @@ impl SimoBridge {
                 let (_, exists) = managed_skill_path()?;
                 Ok(json!({
                     "name": SIMO_SKILL_NAME,
-                    "status": if exists { "installed" } else { "missing" }
+                    "status": if exists { "installed" } else { "not-installed" }
                 }))
             }
             "install-direct-skill" => {
@@ -122,7 +124,7 @@ impl SimoBridge {
                     .and_then(|value| value["targetPath"].as_str())
                     .filter(|value| !value.trim().is_empty())
                     .ok_or_else(|| error("未选择导出路径"))?;
-                copy_dir_recursive(&bundle, Path::new(target))?;
+                write_zip_from_dir(&bundle, Path::new(target))?;
                 Ok(json!({ "canceled": false, "filePath": target }))
             }
             "status" => Ok(json!({
@@ -443,6 +445,53 @@ fn managed_skill_path() -> Result<(PathBuf, bool), SimoError> {
         .join(SIMO_SKILL_NAME);
     let exists = path.exists();
     Ok((path, exists))
+}
+
+fn write_zip_from_dir(src: &Path, dst: &Path) -> Result<(), SimoError> {
+    if let Some(parent) = dst.parent() {
+        if !parent.as_os_str().is_empty() {
+            std::fs::create_dir_all(parent)?;
+        }
+    }
+    let file = std::fs::File::create(dst)?;
+    let mut writer = zip::ZipWriter::new(file);
+    let options = zip::write::SimpleFileOptions::default()
+        .compression_method(zip::CompressionMethod::Deflated);
+    append_dir_to_zip(&mut writer, src, src, options)?;
+    writer.finish()?;
+    Ok(())
+}
+
+fn append_dir_to_zip<W: std::io::Write + std::io::Seek>(
+    writer: &mut zip::ZipWriter<W>,
+    root: &Path,
+    current: &Path,
+    options: zip::write::SimpleFileOptions,
+) -> Result<(), SimoError> {
+    use std::io::Write;
+    for entry in std::fs::read_dir(current)? {
+        let entry = entry?;
+        let path = entry.path();
+        let rel = path
+            .strip_prefix(root)
+            .map_err(|err| error(&format!("计算导出相对路径失败：{err}")))?;
+        let zip_name = rel
+            .components()
+            .map(|c| c.as_os_str().to_string_lossy())
+            .collect::<Vec<_>>()
+            .join("/");
+        if entry.file_type()?.is_dir() {
+            if !zip_name.is_empty() {
+                writer.add_directory(format!("{zip_name}/"), options)?;
+            }
+            append_dir_to_zip(writer, root, &path, options)?;
+        } else {
+            let bytes = std::fs::read(&path)?;
+            writer.start_file(zip_name, options)?;
+            writer.write_all(&bytes)?;
+        }
+    }
+    Ok(())
 }
 
 fn copy_dir_recursive(src: &Path, dst: &Path) -> Result<(), SimoError> {

@@ -23,5 +23,6 @@
     "storage.write",
     "system.openPath",
     "system.selectDirectory"
-  ]
+  ],
+  "backup": true
 }

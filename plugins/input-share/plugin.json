@@ -19,5 +19,6 @@
   },
   "permissions": [
     "backend.process"
-  ]
+  ],
+  "backup": true
 }

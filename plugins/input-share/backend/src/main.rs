@@ -1,3 +1,4 @@
+mod backup;
 mod runtime;
 mod transport;
 #[cfg(windows)]
@@ -58,6 +59,21 @@ async fn main() {
                     Err(error) => json!({ "id": id, "ok": false, "error": error }),
                 },
                 "ping" => json!({ "id": id, "ok": true, "result": { "pong": true } }),
+                "backup.manifest" => {
+                    json!({ "id": id, "ok": true, "result": backup::manifest() })
+                }
+                "backup.export" => match backup::export_data(&reg, &payload).await {
+                    Ok(data) => json!({ "id": id, "ok": true, "result": data }),
+                    Err(error) => json!({ "id": id, "ok": false, "error": error }),
+                },
+                "backup.validate" => {
+                    let result = backup::validate_backup(&reg, &payload).await;
+                    json!({ "id": id, "ok": true, "result": result })
+                }
+                "backup.restore" => match backup::restore_backup(&reg, &payload).await {
+                    Ok(data) => json!({ "id": id, "ok": true, "result": data }),
+                    Err(error) => json!({ "id": id, "ok": false, "error": error }),
+                },
                 _ => json!({
                     "id": id,
                     "ok": false,
