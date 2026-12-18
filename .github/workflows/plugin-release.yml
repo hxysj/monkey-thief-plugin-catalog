@@ -71,12 +71,25 @@ jobs:
           PLUGIN_ID: ${{ steps.release.outputs.plugin_id }}
         run: npm run catalog -- --plugin "$PLUGIN_ID" --out dist/catalog.json
 
-      - name: 创建 GitHub Release
+      - name: 创建或更新 GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           PLUGIN_ID: ${{ steps.release.outputs.plugin_id }}
           PLUGIN_VERSION: ${{ steps.release.outputs.version }}
         run: |
+          assets=(
+            "dist/monkey-thief-plugin-${PLUGIN_ID}-${PLUGIN_VERSION}.zip"
+            "dist/monkey-thief-plugin-${PLUGIN_ID}-${PLUGIN_VERSION}.zip.sha256"
+            "dist/catalog.json"
+          )
+          title="${PLUGIN_ID} v${PLUGIN_VERSION}"
+
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG 已存在，改为覆盖上传产物。"
+            gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber
+            exit 0
+          fi
+
           release_flags=(--verify-tag)
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] && ! git show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
             release_flags=(--target "$(git rev-parse HEAD)")
@@ -84,10 +97,19 @@ jobs:
           if [[ "$PLUGIN_VERSION" == *-* ]]; then
             release_flags+=(--prerelease)
           fi
-          gh release create "$RELEASE_TAG" \
-            "dist/monkey-thief-plugin-${PLUGIN_ID}-${PLUGIN_VERSION}.zip" \
-            "dist/monkey-thief-plugin-${PLUGIN_ID}-${PLUGIN_VERSION}.zip.sha256" \
-            "dist/catalog.json" \
+
+          if gh release create "$RELEASE_TAG" \
+            "${assets[@]}" \
             "${release_flags[@]}" \
-            --title "${PLUGIN_ID} v${PLUGIN_VERSION}" \
-            --generate-notes
+            --title "$title" \
+            --generate-notes; then
+            exit 0
+          fi
+
+          echo "创建 Release 失败，检查是否已被并发流程创建。"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG 已存在，改为覆盖上传产物。"
+            gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber
+          else
+            exit 1
+          fi

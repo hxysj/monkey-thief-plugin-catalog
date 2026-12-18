@@ -142,6 +142,21 @@ for (const item of pending) {
       args.push("--prerelease")
     }
     const create = spawnSync("gh", args, { cwd: root, stdio: "inherit" })
-    if (create.status !== 0) process.exit(create.status || 1)
+    if (create.status !== 0) {
+      // 可能被插件发布工作流并发创建，确认后改为覆盖上传产物
+      const existing = spawnSync("gh", ["release", "view", item.tag, "--json", "tagName"], {
+        cwd: root,
+        encoding: "utf8"
+      })
+      if (existing.status !== 0) process.exit(create.status || 1)
+
+      console.log(`Release ${item.tag} 已存在，改为覆盖上传产物。`)
+      const upload = spawnSync(
+        "gh",
+        ["release", "upload", item.tag, zipPath, shaPath, catalogPath, "--clobber"],
+        { cwd: root, stdio: "inherit" }
+      )
+      if (upload.status !== 0) process.exit(upload.status || 1)
+    }
   }
 }

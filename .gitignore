@@ -12,3 +12,4 @@ plugins/*/backend/target/
 .env.*
 !.env.example
 *.log
+.workbuddy/
