@@ -1,0 +1,44 @@
+name: 推送自动同步缺失插件 Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/**"
+      - "scripts/package-plugin.mjs"
+      - "scripts/generate-catalog.mjs"
+      - "scripts/sync-missing-releases.mjs"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plugin-sync-releases
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: 拉取插件仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: plugins/*/package-lock.json
+
+      - name: 检查缺失或未发布的插件版本并打包上传
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: node scripts/sync-missing-releases.mjs
