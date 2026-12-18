@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "web-mcp",
+  "name": "网页端 MCP",
+  "description": "连接 ChatGPT 和 Gemini 网页端，授权调用 AI Manager 的读写、终端与浏览器工具。",
+  "version": "0.1.0",
+  "icon": "logo.png",
+  "theme": "sky",
+  "tags": [
+    "ChatGPT / Gemini",
+    "MCP"
+  ],
+  "apiVersion": 1,
+  "minAppVersion": "2.2.6",
+  "runtime": "vue-source",
+  "entry": {
+    "component": "src/index.vue"
+  },
+  "backend": {
+    "command": "bin/web-mcp-service",
+    "mode": "background"
+  },
+  "permissions": [
+    "backend.process",
+    "system.selectDirectory",
+    "system.openExternal"
+  ],
+  "backup": true
+}
