@@ -4,7 +4,7 @@
   "name": "设备快传",
   "description": "局域网设备配对、聊天、文件传输及网页访客入口。",
   "version": "0.1.0",
-  "icon": "logo.svg",
+  "icon": "logo.png",
   "theme": "violet",
   "tags": ["局域网", "快传"],
   "apiVersion": 1,

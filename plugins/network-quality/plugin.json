@@ -4,7 +4,7 @@
   "name": "网络质量监测",
   "description": "检测公网出口、地理位置、系统连通性、服务可用性与目标连接质量。",
   "version": "0.1.1",
-  "icon": "logo.svg",
+  "icon": "logo.png",
   "theme": "green",
   "tags": ["网络", "监测"],
   "apiVersion": 1,

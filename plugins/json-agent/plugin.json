@@ -4,7 +4,7 @@
   "name": "JSON 智能解析",
   "description": "格式化 JSON，并通过 Codex Agent 按指令修复异常内容。",
   "version": "0.1.0",
-  "icon": "logo.svg",
+  "icon": "logo.png",
   "theme": "purple",
   "tags": ["JSON", "AI 修复"],
   "apiVersion": 1,

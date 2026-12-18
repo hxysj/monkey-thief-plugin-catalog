@@ -4,7 +4,7 @@
   "name": "流量观测",
   "description": "查看本机连接和网卡流量，编辑代理服务器与应用分流规则。",
   "version": "0.1.1",
-  "icon": "logo.svg",
+  "icon": "logo.png",
   "theme": "blue",
   "tags": ["流量", "分流"],
   "apiVersion": 1,

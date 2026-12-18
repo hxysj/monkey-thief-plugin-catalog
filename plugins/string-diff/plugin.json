@@ -4,7 +4,7 @@
   "name": "差异对比",
   "description": "对比两个字符串或 JSON 内容，定位路径、行和字符差异。",
   "version": "0.1.0",
-  "icon": "logo.svg",
+  "icon": "logo.png",
   "theme": "green",
   "tags": ["文本", "对比"],
   "apiVersion": 1,

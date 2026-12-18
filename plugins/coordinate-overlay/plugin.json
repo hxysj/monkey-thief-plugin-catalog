@@ -4,7 +4,7 @@
   "name": "坐标框预览",
   "description": "载入题目接口 JSON，在原图上查看题框与作答框。",
   "version": "0.1.0",
-  "icon": "logo.svg",
+  "icon": "logo.png",
   "theme": "blue",
   "tags": ["坐标", "预览"],
   "apiVersion": 1,

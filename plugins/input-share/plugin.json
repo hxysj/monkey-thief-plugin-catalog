@@ -4,7 +4,7 @@
   "name": "键鼠共享",
   "description": "在已配对的 Windows 电脑之间共享键盘和鼠标，从屏幕边缘切换控制。",
   "version": "0.1.1",
-  "icon": "logo.svg",
+  "icon": "logo.png",
   "theme": "blue",
   "tags": ["键鼠", "协作"],
   "apiVersion": 1,

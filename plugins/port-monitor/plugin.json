@@ -4,7 +4,7 @@
   "name": "端口监测",
   "description": "查看本机监听端口、所属程序和系统服务，并按需关闭进程。",
   "version": "0.1.1",
-  "icon": "logo.svg",
+  "icon": "logo.png",
   "theme": "blue",
   "tags": ["端口", "进程"],
   "apiVersion": 1,

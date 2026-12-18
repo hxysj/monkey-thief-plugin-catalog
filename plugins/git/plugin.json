@@ -4,7 +4,7 @@
   "name": "Git 管理",
   "description": "工作树、分支、提交、归档和贮藏管理。",
   "version": "0.1.1",
-  "icon": "logo.svg",
+  "icon": "logo.png",
   "theme": "rose",
   "tags": ["Git", "版本管理"],
   "apiVersion": 1,

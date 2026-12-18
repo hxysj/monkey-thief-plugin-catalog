@@ -4,7 +4,7 @@
   "name": "图片链接提取",
   "description": "从文本、Markdown、HTML 或 JSON 中提取图片并批量导出。",
   "version": "0.1.1",
-  "icon": "logo.svg",
+  "icon": "logo.png",
   "theme": "orange",
   "tags": ["图片", "提取"],
   "apiVersion": 1,

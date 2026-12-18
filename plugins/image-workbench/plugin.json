@@ -4,7 +4,7 @@
   "name": "图片工作台",
   "description": "使用官方账号通过 Web 或 Codex 生成、编辑图片，管理与导出任务。",
   "version": "0.1.0",
-  "icon": "logo.svg",
+  "icon": "logo.png",
   "theme": "sky",
   "tags": ["文生图", "图片编辑"],
   "apiVersion": 1,
