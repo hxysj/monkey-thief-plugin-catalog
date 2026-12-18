@@ -1,11 +1,20 @@
 <template>
-  <main class="mcp-panel">
-    <div class="mcp-topbar">
-      <button class="mcp-button" type="button" @click="guideRef?.open()">
-        <BookOpen :size="15" aria-hidden="true" />
-        <span>使用手册</span>
-      </button>
-    </div>
+  <main class="mcp-panel" :class="{ 'is-modal-open': modalOpen }">
+    <header class="mcp-header">
+      <div class="mcp-header-copy">
+        <h1 class="mcp-page-title">网页端 MCP</h1>
+        <p class="mcp-hint">
+          管理 ChatGPT 与 Gemini 隧道连接、公网授权及本地项目目录权限。
+        </p>
+      </div>
+      <div class="mcp-header-actions">
+        <span v-if="anyActive" class="mcp-active-pill">连接运行中</span>
+        <button class="mcp-button" type="button" @click="guideRef?.open()">
+          <BookOpen :size="15" aria-hidden="true" />
+          <span>使用手册</span>
+        </button>
+      </div>
+    </header>
     <template v-if="state">
       <div class="mcp-connections">
         <section
@@ -81,317 +90,26 @@
             </p>
           </div>
 
-          <form
-            v-if="item.id === 'chatgpt'"
-            class="mcp-provider-row mcp-credentials"
-            @submit.prevent="save"
-          >
-            <label class="mcp-field">
-              <span class="mcp-field-label"
-                ><KeyRound
-                  :size="15"
-                  class="mcp-label-icon"
-                  aria-hidden="true"
-                />
-                Tunnel ID</span
-              >
-              <input
-                v-model.trim="tunnelId"
-                class="mcp-input"
-                placeholder="请输入 Tunnel ID"
-                required
-                autocomplete="off"
-                :disabled="busy || active(item.id)"
-              />
-            </label>
-            <label class="mcp-field mcp-key-field">
-              <span class="mcp-field-label"
-                ><KeyRound
-                  :size="15"
-                  class="mcp-label-icon"
-                  aria-hidden="true"
-                />
-                Runtime API Key</span
-              >
-              <input
-                v-model="apiKey"
-                class="mcp-input"
-                type="text"
-                autocomplete="off"
-                spellcheck="false"
-                placeholder="请输入 API Key"
-                :readonly="active(item.id)"
-                :disabled="busy"
-              />
-            </label>
+          <div class="mcp-provider-row mcp-settings-entry">
+            <span class="mcp-field-label">
+              <KeyRound :size="15" class="mcp-label-icon" aria-hidden="true" />
+              {{
+                item.id === "chatgpt"
+                  ? state.chatgptConfig.tunnelId
+                    ? `Tunnel: ${state.chatgptConfig.tunnelId}`
+                    : "未配置 Tunnel ID"
+                  : `隧道: ${geminiModes[state.geminiConfig.mode]}`
+              }}
+            </span>
             <button
-              class="mcp-button mcp-accent-button"
-              type="submit"
-              :disabled="busy || active(item.id)"
+              class="mcp-button"
+              type="button"
+              :disabled="busy"
+              @click="openSettingsModal(item.id)"
             >
-              保存
+              打开设置
             </button>
-          </form>
-
-          <details
-            v-else
-            class="mcp-provider-row mcp-advanced"
-            @toggle="onAdvancedToggle"
-          >
-            <summary class="mcp-field-label">高级连接设置</summary>
-            <form class="mcp-settings-form" @submit.prevent="saveGemini">
-              <label class="mcp-field">
-                <span class="mcp-field-label">隧道</span>
-                <select
-                  v-model="gemini.mode"
-                  class="mcp-input"
-                  :disabled="busy || active('gemini')"
-                >
-                  <option
-                    v-for="(label, key) in geminiModes"
-                    :key="key"
-                    :value="key"
-                  >
-                    {{ label }}
-                  </option>
-                </select>
-              </label>
-              <label class="mcp-field-label mcp-settings-check">
-                <input
-                  v-model="gemini.dcr"
-                  type="checkbox"
-                  :disabled="busy || active('gemini')"
-                />
-                允许动态注册（DCR）
-              </label>
-              <template v-if="gemini.mode === 'named'">
-                <label class="mcp-field">
-                  <span class="mcp-field-label">公网域名</span>
-                  <input
-                    v-model.trim="gemini.origin"
-                    class="mcp-input"
-                    type="url"
-                    placeholder="https://mcp.example.com"
-                    :disabled="busy || active('gemini')"
-                    required
-                  />
-                </label>
-                <label class="mcp-field">
-                  <span class="mcp-field-label">本机端口</span>
-                  <input
-                    v-model.number="gemini.port"
-                    class="mcp-input"
-                    type="number"
-                    min="1"
-                    max="65535"
-                    :disabled="busy || active('gemini')"
-                    required
-                  />
-                </label>
-                <label class="mcp-field mcp-settings-wide">
-                  <span class="mcp-field-label">Tunnel Token</span>
-                  <input
-                    v-model.trim="gemini.token"
-                    class="mcp-input"
-                    type="password"
-                    autocomplete="off"
-                    :placeholder="
-                      state.geminiConfig.identity
-                        ? '已保存，可留空'
-                        : 'Cloudflare Tunnel Token'
-                    "
-                    :disabled="busy || active('gemini')"
-                  />
-                </label>
-                <p class="mcp-hint mcp-settings-wide">
-                  Cloudflare 主机名路由的服务地址填
-                  <code>http://127.0.0.1:{{ gemini.port }}</code
-                  >。
-                </p>
-              </template>
-              <template v-if="gemini.mode === 'pages'">
-                <label class="mcp-field">
-                  <span class="mcp-field-label">Pages 公网域名</span>
-                  <input
-                    v-model.trim="gemini.origin"
-                    class="mcp-input"
-                    type="url"
-                    placeholder="https://cloudflare-mcp.pages.dev/d/<设备>"
-                    :disabled="busy || active('gemini')"
-                    required
-                  />
-                </label>
-                <label class="mcp-field">
-                  <span class="mcp-field-label">本机端口</span>
-                  <input
-                    v-model.number="gemini.port"
-                    class="mcp-input"
-                    type="number"
-                    min="1"
-                    max="65535"
-                    :disabled="busy || active('gemini')"
-                    required
-                  />
-                </label>
-                <label class="mcp-field mcp-settings-wide">
-                  <span class="mcp-field-label">Relay 地址</span>
-                  <input
-                    v-model.trim="gemini.relayUrl"
-                    class="mcp-input"
-                    type="url"
-                    placeholder="wss://...workers.dev/bridge/connect"
-                    :disabled="busy || active('gemini')"
-                    required
-                  />
-                </label>
-                <div class="mcp-field mcp-settings-wide">
-                  <label class="mcp-field-label" for="gemini-bridge-token"
-                    >Bridge Token</label
-                  >
-                  <div class="mcp-token-control">
-                    <input
-                      id="gemini-bridge-token"
-                      :value="gemini.token || bridgeTokenPreview"
-                      class="mcp-input"
-                      :type="bridgeTokenVisible ? 'text' : 'password'"
-                      autocomplete="new-password"
-                      spellcheck="false"
-                      :placeholder="
-                        bridgeTokenSaved ? '已保存，可留空' : 'Bridge Token'
-                      "
-                      :readonly="active('gemini')"
-                      :disabled="busy"
-                      @input="editBridgeToken"
-                    />
-                    <button
-                      class="mcp-button"
-                      type="button"
-                      :disabled="
-                        busy ||
-                        bridgeTokenLoading ||
-                        (!gemini.token && !bridgeTokenSaved)
-                      "
-                      :aria-label="
-                        bridgeTokenVisible
-                          ? '隐藏 Bridge Token'
-                          : '显示 Bridge Token'
-                      "
-                      :aria-pressed="bridgeTokenVisible"
-                      :aria-busy="bridgeTokenLoading"
-                      @click="toggleBridgeToken"
-                    >
-                      <EyeOff
-                        v-if="bridgeTokenVisible"
-                        :size="15"
-                        aria-hidden="true"
-                      />
-                      <Eye v-else :size="15" aria-hidden="true" />
-                      {{
-                        bridgeTokenLoading
-                          ? "读取中"
-                          : bridgeTokenVisible
-                            ? "隐藏"
-                            : "显示"
-                      }}
-                    </button>
-                  </div>
-                </div>
-                <label class="mcp-field mcp-settings-wide">
-                  <span class="mcp-field-label">出站代理（可选）</span>
-                  <input
-                    v-model.trim="gemini.proxy"
-                    class="mcp-input"
-                    placeholder="http://127.0.0.1:7897"
-                    :disabled="busy || active('gemini')"
-                  />
-                </label>
-                <p class="mcp-hint mcp-settings-wide">
-                  固定 Pages 地址，不申请临时隧道；Bridge 内嵌在本连接中随
-                  Gemini 一起启停。Token 请在网关管理界面
-                  <code>https://cloudflare-mcp.pages.dev/admin</code>
-                  创建：系统会自动生成设备 ID，并给出该设备对应的 Pages
-                  公网域名（<code>https://…/d/&lt;设备&gt;</code>）、Relay
-                  地址（<code>wss://…/d/&lt;设备&gt;/bridge/connect</code>）和
-                  Bridge Token。
-                </p>
-              </template>
-              <div class="mcp-settings-actions mcp-settings-wide">
-                <button
-                  class="mcp-button mcp-accent-button"
-                  type="submit"
-                  :disabled="busy || active('gemini') || !geminiDirty"
-                >
-                  保存设置
-                </button>
-              </div>
-            </form>
-            <form
-              class="mcp-settings-form mcp-oauth-form"
-              @submit.prevent="
-                manageClient(
-                  manualClient ? 'replace-client' : 'configure-client'
-                )
-              "
-            >
-              <label class="mcp-field mcp-settings-wide">
-                <span class="mcp-field-label">手工 OAuth 回调</span>
-                <input
-                  v-model.trim="redirectUri"
-                  class="mcp-input"
-                  type="url"
-                  placeholder="粘贴 Gemini 显示的完整回调地址"
-                  :disabled="busy || !state.gemini.mcpUrl"
-                  required
-                />
-              </label>
-              <div class="mcp-settings-actions mcp-settings-wide">
-                <button
-                  class="mcp-button"
-                  type="submit"
-                  :disabled="busy || !state.gemini.mcpUrl"
-                >
-                  {{ manualClient ? "替换客户端" : "签发客户端" }}
-                </button>
-                <button
-                  v-if="manualClient"
-                  class="mcp-button"
-                  type="button"
-                  :disabled="busy"
-                  @click="manageClient('revoke-client')"
-                >
-                  撤销
-                </button>
-              </div>
-            </form>
-            <div v-if="manualClient" class="mcp-endpoint">
-              <span class="mcp-field-label">Client ID</span>
-              <code class="mcp-output">{{ manualClient.clientId }}</code>
-              <button
-                class="mcp-button"
-                type="button"
-                @click="copyClientValue(manualClient.clientId, 'Client ID')"
-              >
-                复制 ID
-              </button>
-            </div>
-            <div v-if="clientSecret" class="mcp-endpoint">
-              <span class="mcp-field-label">Client Secret（仅本次可复制）</span>
-              <button
-                class="mcp-button"
-                type="button"
-                @click="copyClientValue(clientSecret, 'Client Secret')"
-              >
-                复制密钥
-              </button>
-              <button
-                class="mcp-button"
-                type="button"
-                @click="clientSecret = ''"
-              >
-                隐藏
-              </button>
-            </div>
-          </details>
+          </div>
 
           <div
             v-if="item.id === 'gemini'"
@@ -604,6 +322,315 @@
         </li>
       </ul>
     </BaseModal>
+    <BaseModal
+      v-if="settingsModalProvider === 'chatgpt'"
+      class="mcp-settings-modal"
+      title="ChatGPT 连接设置"
+      role="dialog"
+      aria-modal="true"
+      aria-label="ChatGPT 连接设置"
+      @close="closeSettingsModal"
+    >
+      <form class="mcp-modal-form" @submit.prevent="save">
+        <label class="mcp-field">
+          <span class="mcp-field-label">
+            <KeyRound :size="15" class="mcp-label-icon" aria-hidden="true" />
+            Tunnel ID
+          </span>
+          <input
+            v-model.trim="tunnelId"
+            class="mcp-input"
+            placeholder="请输入 Tunnel ID"
+            required
+            autocomplete="off"
+            :disabled="busy || active('chatgpt')"
+          />
+        </label>
+        <label class="mcp-field">
+          <span class="mcp-field-label">
+            <KeyRound :size="15" class="mcp-label-icon" aria-hidden="true" />
+            Runtime API Key
+          </span>
+          <input
+            v-model="apiKey"
+            class="mcp-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="请输入 API Key"
+            :readonly="active('chatgpt')"
+            :disabled="busy"
+          />
+        </label>
+        <div class="mcp-settings-actions">
+          <button
+            class="mcp-button mcp-accent-button"
+            type="submit"
+            :disabled="busy || active('chatgpt')"
+          >
+            保存
+          </button>
+        </div>
+      </form>
+    </BaseModal>
+    <BaseModal
+      v-if="settingsModalProvider === 'gemini'"
+      class="mcp-settings-modal"
+      title="Gemini 高级连接设置"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Gemini 高级连接设置"
+      @close="closeSettingsModal"
+    >
+      <div class="mcp-modal-stack">
+        <form class="mcp-settings-form" @submit.prevent="saveGemini">
+          <label class="mcp-field">
+            <span class="mcp-field-label">隧道</span>
+            <select
+              v-model="gemini.mode"
+              class="mcp-input"
+              :disabled="busy || active('gemini')"
+            >
+              <option
+                v-for="(label, key) in geminiModes"
+                :key="key"
+                :value="key"
+              >
+                {{ label }}
+              </option>
+            </select>
+          </label>
+          <label class="mcp-field-label mcp-settings-check">
+            <input
+              v-model="gemini.dcr"
+              type="checkbox"
+              :disabled="busy || active('gemini')"
+            />
+            允许动态注册（DCR）
+          </label>
+          <template v-if="gemini.mode === 'named'">
+            <label class="mcp-field">
+              <span class="mcp-field-label">公网域名</span>
+              <input
+                v-model.trim="gemini.origin"
+                class="mcp-input"
+                type="url"
+                placeholder="https://mcp.example.com"
+                :disabled="busy || active('gemini')"
+                required
+              />
+            </label>
+            <label class="mcp-field">
+              <span class="mcp-field-label">本机端口</span>
+              <input
+                v-model.number="gemini.port"
+                class="mcp-input"
+                type="number"
+                min="1"
+                max="65535"
+                :disabled="busy || active('gemini')"
+                required
+              />
+            </label>
+            <label class="mcp-field mcp-settings-wide">
+              <span class="mcp-field-label">Tunnel Token</span>
+              <input
+                v-model.trim="gemini.token"
+                class="mcp-input"
+                type="password"
+                autocomplete="off"
+                :placeholder="
+                  state.geminiConfig.identity
+                    ? '已保存，可留空'
+                    : 'Cloudflare Tunnel Token'
+                "
+                :disabled="busy || active('gemini')"
+              />
+            </label>
+            <p class="mcp-hint mcp-settings-wide">
+              Cloudflare 主机名路由的服务地址填
+              <code>http://127.0.0.1:{{ gemini.port }}</code
+              >。
+            </p>
+          </template>
+          <template v-if="gemini.mode === 'pages'">
+            <label class="mcp-field">
+              <span class="mcp-field-label">Pages 公网域名</span>
+              <input
+                v-model.trim="gemini.origin"
+                class="mcp-input"
+                type="url"
+                placeholder="https://cloudflare-mcp.pages.dev/d/<设备>"
+                :disabled="busy || active('gemini')"
+                required
+              />
+            </label>
+            <label class="mcp-field">
+              <span class="mcp-field-label">本机端口</span>
+              <input
+                v-model.number="gemini.port"
+                class="mcp-input"
+                type="number"
+                min="1"
+                max="65535"
+                :disabled="busy || active('gemini')"
+                required
+              />
+            </label>
+            <label class="mcp-field mcp-settings-wide">
+              <span class="mcp-field-label">Relay 地址</span>
+              <input
+                v-model.trim="gemini.relayUrl"
+                class="mcp-input"
+                type="url"
+                placeholder="wss://...workers.dev/bridge/connect"
+                :disabled="busy || active('gemini')"
+                required
+              />
+            </label>
+            <div class="mcp-field mcp-settings-wide">
+              <label class="mcp-field-label" for="gemini-bridge-token"
+                >Bridge Token</label
+              >
+              <div class="mcp-token-control">
+                <input
+                  id="gemini-bridge-token"
+                  :value="gemini.token || bridgeTokenPreview"
+                  class="mcp-input"
+                  :type="bridgeTokenVisible ? 'text' : 'password'"
+                  autocomplete="new-password"
+                  spellcheck="false"
+                  :placeholder="
+                    bridgeTokenSaved ? '已保存，可留空' : 'Bridge Token'
+                  "
+                  :readonly="active('gemini')"
+                  :disabled="busy"
+                  @input="editBridgeToken"
+                />
+                <button
+                  class="mcp-button"
+                  type="button"
+                  :disabled="
+                    busy ||
+                    bridgeTokenLoading ||
+                    (!gemini.token && !bridgeTokenSaved)
+                  "
+                  :aria-label="
+                    bridgeTokenVisible
+                      ? '隐藏 Bridge Token'
+                      : '显示 Bridge Token'
+                  "
+                  :aria-pressed="bridgeTokenVisible"
+                  :aria-busy="bridgeTokenLoading"
+                  @click="toggleBridgeToken"
+                >
+                  <EyeOff
+                    v-if="bridgeTokenVisible"
+                    :size="15"
+                    aria-hidden="true"
+                  />
+                  <Eye v-else :size="15" aria-hidden="true" />
+                  {{
+                    bridgeTokenLoading
+                      ? "读取中"
+                      : bridgeTokenVisible
+                        ? "隐藏"
+                        : "显示"
+                  }}
+                </button>
+              </div>
+            </div>
+            <label class="mcp-field mcp-settings-wide">
+              <span class="mcp-field-label">出站代理（可选）</span>
+              <input
+                v-model.trim="gemini.proxy"
+                class="mcp-input"
+                placeholder="http://127.0.0.1:7897"
+                :disabled="busy || active('gemini')"
+              />
+            </label>
+            <p class="mcp-hint mcp-settings-wide">
+              固定 Pages 地址，不申请临时隧道；Bridge 内嵌在本连接中随 Gemini
+              一起启停。Token 请在网关管理界面
+              <code>https://cloudflare-mcp.pages.dev/admin</code>
+              创建：系统会自动生成设备 ID，并给出该设备对应的 Pages
+              公网域名（<code>https://…/d/&lt;设备&gt;</code>）、Relay
+              地址（<code>wss://…/d/&lt;设备&gt;/bridge/connect</code>）和
+              Bridge Token。
+            </p>
+          </template>
+          <div class="mcp-settings-actions mcp-settings-wide">
+            <button
+              class="mcp-button mcp-accent-button"
+              type="submit"
+              :disabled="busy || active('gemini') || !geminiDirty"
+            >
+              保存设置
+            </button>
+          </div>
+        </form>
+        <form
+          class="mcp-settings-form mcp-oauth-form"
+          @submit.prevent="
+            manageClient(manualClient ? 'replace-client' : 'configure-client')
+          "
+        >
+          <label class="mcp-field mcp-settings-wide">
+            <span class="mcp-field-label">手工 OAuth 回调</span>
+            <input
+              v-model.trim="redirectUri"
+              class="mcp-input"
+              type="url"
+              placeholder="粘贴 Gemini 显示的完整回调地址"
+              :disabled="busy || !state.gemini.mcpUrl"
+              required
+            />
+          </label>
+          <div class="mcp-settings-actions mcp-settings-wide">
+            <button
+              class="mcp-button"
+              type="submit"
+              :disabled="busy || !state.gemini.mcpUrl"
+            >
+              {{ manualClient ? "替换客户端" : "签发客户端" }}
+            </button>
+            <button
+              v-if="manualClient"
+              class="mcp-button"
+              type="button"
+              :disabled="busy"
+              @click="manageClient('revoke-client')"
+            >
+              撤销
+            </button>
+          </div>
+        </form>
+        <div v-if="manualClient" class="mcp-endpoint">
+          <span class="mcp-field-label">Client ID</span>
+          <code class="mcp-output">{{ manualClient.clientId }}</code>
+          <button
+            class="mcp-button"
+            type="button"
+            @click="copyClientValue(manualClient.clientId, 'Client ID')"
+          >
+            复制 ID
+          </button>
+        </div>
+        <div v-if="clientSecret" class="mcp-endpoint">
+          <span class="mcp-field-label">Client Secret（仅本次可复制）</span>
+          <button
+            class="mcp-button"
+            type="button"
+            @click="copyClientValue(clientSecret, 'Client Secret')"
+          >
+            复制密钥
+          </button>
+          <button class="mcp-button" type="button" @click="clientSecret = ''">
+            隐藏
+          </button>
+        </div>
+      </div>
+    </BaseModal>
     <WebMcpGuide ref="guideRef" />
   </main>
 </template>
@@ -714,6 +741,71 @@ const redirectUri = ref("")
 const clientSecret = ref("")
 // 弹窗复用状态轮询获取的诊断记录。
 const diagnosticsOpen = ref(false)
+const settingsModalProvider = ref("")
+
+function openSettingsModal(provider) {
+  settingsModalProvider.value = provider
+}
+
+function closeSettingsModal() {
+  if (settingsModalProvider.value === "gemini") hideBridgeToken()
+  settingsModalProvider.value = ""
+}
+
+const modalOpen = computed(
+  () => diagnosticsOpen.value || Boolean(settingsModalProvider.value)
+)
+
+let savedPanelScrollTop = 0
+let savedBodyOverflow = ""
+let savedHtmlOverflow = ""
+
+function onPanelWheel(event) {
+  if (!modalOpen.value) return
+  const target = event.target
+  const panel =
+    target instanceof Element ? target.closest(".base-modal__panel") : null
+  if (!panel) {
+    event.preventDefault()
+    return
+  }
+  const { scrollTop, scrollHeight, clientHeight } = panel
+  const deltaY = event.deltaY
+  if (
+    (deltaY < 0 && scrollTop <= 0) ||
+    (deltaY > 0 && scrollTop + clientHeight >= scrollHeight - 1)
+  ) {
+    event.preventDefault()
+  }
+}
+
+function setModalScrollLock(locked) {
+  const mainEl = document.querySelector(".mcp-panel")
+  if (locked) {
+    if (mainEl instanceof HTMLElement) {
+      savedPanelScrollTop = mainEl.scrollTop
+      mainEl.scrollTop = savedPanelScrollTop
+    }
+    savedBodyOverflow = document.body.style.overflow
+    savedHtmlOverflow = document.documentElement.style.overflow
+    document.body.style.overflow = "hidden"
+    document.documentElement.style.overflow = "hidden"
+    window.addEventListener("wheel", onPanelWheel, { passive: false })
+    window.addEventListener("touchmove", onPanelWheel, { passive: false })
+  } else {
+    window.removeEventListener("wheel", onPanelWheel)
+    window.removeEventListener("touchmove", onPanelWheel)
+    document.body.style.overflow = savedBodyOverflow
+    document.documentElement.style.overflow = savedHtmlOverflow
+    if (mainEl instanceof HTMLElement) {
+      mainEl.scrollTop = savedPanelScrollTop
+    }
+  }
+}
+
+watch(modalOpen, (open) => {
+  setModalScrollLock(open)
+})
 const diagnosticLabels = {
   local: "本机 MCP",
   ingress: "公网转发",
@@ -1138,7 +1230,7 @@ async function manageClient(action) {
 
 async function copyClientValue(value, label) {
   try {
-    await navigator.clipboard.writeText(value)
+    await copyText(value)
     createMessage.success(`${label} 已复制`)
   } catch (cause) {
     if (mounted) showMcpError(cause)
@@ -1164,7 +1256,7 @@ function startConnection(provider) {
 
 function copyUrl() {
   return run("copy-url", connection("gemini"), async (url) => {
-    await navigator.clipboard.writeText(url)
+    await copyText(url)
     createMessage.success("MCP 地址已复制")
   })
 }
@@ -1181,7 +1273,7 @@ function generateCode() {
 
 async function copyCode() {
   try {
-    await navigator.clipboard.writeText(pairingCode.value)
+    await copyText(pairingCode.value)
     createMessage.success("授权码已复制")
   } catch (cause) {
     if (mounted) showMcpError(cause)
@@ -1200,6 +1292,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   mounted = false
+  setModalScrollLock(false)
   hideBridgeToken()
   window.clearInterval(poll)
   window.clearTimeout(codeExpiry)
@@ -1210,20 +1303,62 @@ onBeforeUnmount(() => {
 @import (reference) "@/controls.less";
 
 .mcp-panel {
-  .mcp-topbar {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: 10px;
-  }
-  --mcp-gap: 20px;
+  --mcp-gap: 14px;
   display: flex;
   min-height: 0;
   flex: 1;
   flex-direction: column;
   gap: var(--mcp-gap);
-  overflow: auto;
-  padding: 2px 2px 14px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 16px 24px;
   color: var(--color-text);
+
+  &.is-modal-open {
+    overflow: hidden;
+  }
+
+  .mcp-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 12px 18px;
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    background: var(--color-panel);
+
+    .mcp-header-copy {
+      display: flex;
+      min-width: 0;
+      flex: 1 1 260px;
+      flex-direction: column;
+      gap: 2px;
+
+      .mcp-page-title {
+        margin: 0;
+        font-size: var(--font-size-lg);
+        line-height: 1.3;
+      }
+    }
+
+    .mcp-header-actions {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: 8px;
+
+      .mcp-active-pill {
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--color-success-soft);
+        color: var(--color-success);
+        font-size: var(--font-size-xs);
+        white-space: nowrap;
+      }
+    }
+  }
 
   .mcp-card {
     min-width: 0;
@@ -1246,6 +1381,101 @@ onBeforeUnmount(() => {
     color: var(--color-text-muted);
     font-size: var(--font-size-sm);
     line-height: 1.55;
+  }
+
+  .mcp-settings-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .mcp-settings-modal {
+    :deep(.base-modal) {
+      z-index: 2000;
+    }
+
+    :deep(.base-modal__panel) {
+      width: min(680px, 100%);
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+    }
+
+    :deep(.base-modal__content) {
+      overflow: visible;
+      flex: none;
+    }
+
+    .mcp-modal-form,
+    .mcp-modal-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mcp-modal-form .mcp-field {
+      flex-direction: column;
+    }
+
+    .mcp-settings-form {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 12px 16px;
+
+      .mcp-field {
+        flex-direction: column;
+      }
+
+      .mcp-settings-wide {
+        grid-column: 1 / -1;
+      }
+
+      .mcp-settings-check {
+        align-self: end;
+        min-height: var(--mcp-control-height, 36px);
+        white-space: normal;
+      }
+
+      .mcp-token-control,
+      .mcp-settings-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .mcp-settings-actions {
+        align-items: center;
+        justify-content: flex-end;
+      }
+    }
+
+    .mcp-oauth-form {
+      padding-top: 12px;
+      border-top: 1px solid var(--color-line);
+    }
+
+    .mcp-endpoint {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+
+      .mcp-output {
+        display: flex;
+        min-width: 0;
+        min-height: var(--mcp-control-height, 36px);
+        flex: 1 1 200px;
+        align-items: center;
+        padding: 5px 10px;
+        border: 1px solid var(--color-line);
+        border-radius: 7px;
+        background: var(--color-panel);
+        color: var(--color-text);
+        font-size: var(--font-size-sm);
+        overflow-wrap: anywhere;
+        user-select: all;
+      }
+    }
   }
 
   .mcp-diagnostics-modal {
@@ -1300,16 +1530,17 @@ onBeforeUnmount(() => {
   }
 
   .mcp-connections {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    align-items: start;
     gap: var(--mcp-gap);
 
     .mcp-provider {
-      --mcp-control-height: 38px;
-      --mcp-provider-row-padding: 16px;
+      --mcp-control-height: 36px;
+      --mcp-provider-row-padding: 14px;
       display: flex;
       flex-direction: column;
-      padding-block: 16px;
+      padding-block: 14px;
 
       .mcp-provider-head {
         display: flex;
@@ -1530,8 +1761,11 @@ onBeforeUnmount(() => {
           }
 
           .mcp-settings-actions {
+            display: flex;
             flex-wrap: wrap;
+            align-items: center;
             justify-content: flex-end;
+            gap: 8px;
           }
         }
 
@@ -1605,17 +1839,16 @@ onBeforeUnmount(() => {
   }
 
   .mcp-workspace {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    align-items: start;
     gap: var(--mcp-gap);
 
     .mcp-workspace-card {
       display: flex;
-      min-height: 156px;
-      flex: 1 1 290px;
+      min-height: 220px;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
 
       .mcp-section-head {
         display: flex;

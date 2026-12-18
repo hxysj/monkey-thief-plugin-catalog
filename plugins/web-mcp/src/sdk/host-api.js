@@ -104,9 +104,11 @@ export function callHost(method, payload) {
 export const systemApi = {
   selectFile: (payload) => callHost("system.selectFile", payload),
   selectFiles: (payload) => callHost("system.selectFiles", payload),
+  selectDirectory: (payload) => callHost("system.selectDirectory", payload),
   openExternal: (payload) => callHost("system.openExternal", payload),
   saveFile: (payload) => callHost("system.saveFile", payload),
-  openPath: (payload) => callHost("system.openPath", payload)
+  openPath: (payload) => callHost("system.openPath", payload),
+  writeClipboardText: (text) => callHost("system.writeClipboardText", { text })
 }
 
 export const storageApi = {
