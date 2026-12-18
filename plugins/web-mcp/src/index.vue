@@ -496,7 +496,7 @@
                 <input
                   id="gemini-bridge-token"
                   :value="gemini.token || bridgeTokenPreview"
-                  class="mcp-input"
+                  class="mcp-input mcp-token-input"
                   :type="bridgeTokenVisible ? 'text' : 'password'"
                   autocomplete="new-password"
                   spellcheck="false"
@@ -508,7 +508,7 @@
                   @input="editBridgeToken"
                 />
                 <button
-                  class="mcp-button"
+                  class="mcp-button mcp-token-toggle"
                   type="button"
                   :disabled="
                     busy ||
@@ -520,6 +520,13 @@
                       ? '隐藏 Bridge Token'
                       : '显示 Bridge Token'
                   "
+                  :title="
+                    bridgeTokenLoading
+                      ? '读取中'
+                      : bridgeTokenVisible
+                        ? '隐藏 Bridge Token'
+                        : '显示 Bridge Token'
+                  "
                   :aria-pressed="bridgeTokenVisible"
                   :aria-busy="bridgeTokenLoading"
                   @click="toggleBridgeToken"
@@ -530,13 +537,6 @@
                     aria-hidden="true"
                   />
                   <Eye v-else :size="15" aria-hidden="true" />
-                  {{
-                    bridgeTokenLoading
-                      ? "读取中"
-                      : bridgeTokenVisible
-                        ? "隐藏"
-                        : "显示"
-                  }}
                 </button>
               </div>
             </div>
@@ -549,15 +549,6 @@
                 :disabled="busy || active('gemini')"
               />
             </label>
-            <p class="mcp-hint mcp-settings-wide">
-              固定 Pages 地址，不申请临时隧道；Bridge 内嵌在本连接中随 Gemini
-              一起启停。Token 请在网关管理界面
-              <code>https://cloudflare-mcp.pages.dev/admin</code>
-              创建：系统会自动生成设备 ID，并给出该设备对应的 Pages
-              公网域名（<code>https://…/d/&lt;设备&gt;</code>）、Relay
-              地址（<code>wss://…/d/&lt;设备&gt;/bridge/connect</code>）和
-              Bridge Token。
-            </p>
           </template>
           <div class="mcp-settings-actions mcp-settings-wide">
             <button
@@ -1302,6 +1293,17 @@ onBeforeUnmount(() => {
 <style scoped lang="less">
 @import (reference) "@/controls.less";
 
+@keyframes mcp-modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .mcp-panel {
   --mcp-gap: 14px;
   display: flex;
@@ -1311,6 +1313,8 @@ onBeforeUnmount(() => {
   gap: var(--mcp-gap);
   overflow-y: auto;
   overflow-x: hidden;
+  // 弹窗打开时 overflow 会切到 hidden，预留滚动条宽度避免内容横向跳动
+  scrollbar-gutter: stable;
   padding: 12px 16px 24px;
   color: var(--color-text);
 
@@ -1390,6 +1394,58 @@ onBeforeUnmount(() => {
     gap: 12px;
   }
 
+  // 设置 / 诊断弹框共用外观：去掉蒙层，改用阴影和描边突出面板
+  .mcp-settings-modal,
+  .mcp-diagnostics-modal {
+    :deep(.base-modal__backdrop) {
+      background: transparent;
+    }
+
+    :deep(.base-modal__panel) {
+      border-color: var(--color-line);
+      border-radius: 14px;
+      box-shadow:
+        0 24px 64px rgb(15 23 42 / 18%),
+        0 4px 14px rgb(15 23 42 / 8%);
+      animation: mcp-modal-enter 160ms ease-out;
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
+
+    :deep(.base-modal__header) {
+      padding: 20px 24px 14px;
+      border-bottom: 1px solid var(--color-line);
+      background: linear-gradient(
+        180deg,
+        var(--color-panel-soft),
+        var(--color-panel)
+      );
+
+      h2 {
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+    }
+
+    :deep(.base-modal__close) {
+      border-color: transparent;
+      background: var(--color-panel);
+      color: var(--color-text-muted);
+
+      &:hover {
+        border-color: var(--color-line);
+        background: var(--color-primary-soft);
+        color: var(--color-primary);
+      }
+    }
+
+    :deep(.base-modal__content) {
+      padding: 18px 24px 24px;
+    }
+  }
+
   .mcp-settings-modal {
     :deep(.base-modal) {
       z-index: 2000;
@@ -1430,13 +1486,48 @@ onBeforeUnmount(() => {
         grid-column: 1 / -1;
       }
 
+      .mcp-field-label {
+        font-weight: 500;
+      }
+
+      .mcp-input {
+        min-height: 38px;
+        border-radius: 8px;
+      }
+
       .mcp-settings-check {
         align-self: end;
         min-height: var(--mcp-control-height, 36px);
+        accent-color: var(--color-primary);
         white-space: normal;
       }
 
-      .mcp-token-control,
+      .mcp-token-control {
+        position: relative;
+
+        .mcp-token-input {
+          padding-right: 46px;
+        }
+
+        .mcp-token-toggle {
+          position: absolute;
+          top: 50%;
+          right: 5px;
+          min-height: calc(var(--mcp-control-height, 36px) - 10px);
+          padding: 4px 8px;
+          transform: translateY(-50%);
+          border-color: transparent;
+          background: transparent;
+          color: var(--color-text-muted);
+
+          &:hover:not(:disabled) {
+            border-color: transparent;
+            background: var(--color-primary-soft);
+            color: var(--color-primary);
+          }
+        }
+      }
+
       .mcp-settings-actions {
         display: flex;
         flex-wrap: wrap;
@@ -1450,8 +1541,9 @@ onBeforeUnmount(() => {
     }
 
     .mcp-oauth-form {
-      padding-top: 12px;
-      border-top: 1px solid var(--color-line);
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--color-line);
     }
 
     .mcp-endpoint {
