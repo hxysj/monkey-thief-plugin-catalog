@@ -1,0 +1,26 @@
+{
+  "name": "simo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:ui && npm run build:backend",
+    "build:ui": "vite build",
+    "build:backend": "cargo build --release --manifest-path backend/Cargo.toml",
+    "test:backend": "cargo test --manifest-path backend/Cargo.toml"
+  },
+  "dependencies": {
+    "element-plus": "^2.14.0",
+    "lucide-vue-next": "^0.468.0",
+    "micromark": "4.0.3",
+    "micromark-extension-gfm": "3.0.0",
+    "monkey-thief-plugin-catalog": "file:../..",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "less": "^4.4.1",
+    "vite": "^6.3.5"
+  }
+}

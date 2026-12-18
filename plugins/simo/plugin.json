@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "simo",
+  "name": "SIMO",
+  "description": "在 Chrome 侧栏点选网页元素，调用已配置的模型问答和操作页面。",
+  "version": "0.1.0",
+  "icon": "logo.png",
+  "theme": "green",
+  "tags": ["Chrome 扩展", "网页助手"],
+  "apiVersion": 1,
+  "minAppVersion": "2.2.6",
+  "runtime": "vue-source",
+  "entry": {
+    "component": "src/index.vue"
+  },
+  "backend": {
+    "command": "bin/simo-service",
+    "mode": "on-demand"
+  },
+  "permissions": [
+    "backend.process",
+    "ai.context",
+    "ai.request",
+    "system.openExternal",
+    "system.selectFiles",
+    "system.saveFile"
+  ]
+}
